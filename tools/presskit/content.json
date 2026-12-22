@@ -1,6 +1,6 @@
 {
   "title": "Farmion",
-  "edition": "October 2026",
+  "edition": "December 2026",
   "verified": "2026-10-08",
   "studio": "Baer & Hoggo OÜ",
   "contact": "baerandhoggo@gmail.com",
@@ -83,6 +83,16 @@
       "Do it together",
       "Play solo or with friends in online co-op. The farm level decides what everyone can build, quests push the farm forward, and your own progress extends your tractor's reach. The farm keeps going while you're offline."
     ]
+  ],
+  "gallery": [
+    {"name": "wave", "title": "A wave from the farmer", "caption": "The farmer waving from under a rose arch."},
+    {"name": "village", "title": "New village buildings", "caption": "Village buildings on a green field, among them a town house, cottages and a flower shop."},
+    {"name": "rainbow", "title": "After a shower", "caption": "A rainbow over the farm after a shower."},
+    {"name": "tomatoes", "title": "Picking tomatoes", "caption": "The farmer cutting a tall tomato plant, which bursts into blocks."},
+    {"name": "harvest", "title": "Harvesting wheat", "caption": "A sickle sweeping through ripe wheat."},
+    {"name": "watering", "title": "Watering crops", "caption": "Water spraying over rows of young wheat."},
+    {"name": "rain", "title": "Rain on the farm road", "caption": "Rain falling on a stone road beside a pumpkin field."},
+    {"name": "snow", "title": "Snow over the barn", "caption": "Snow falling around a red barn and a silo."}
   ],
   "screenshots": [
     {

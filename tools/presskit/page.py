@@ -6,6 +6,7 @@ from html import escape as E
 from pathlib import Path
 import hashlib
 import json
+import re
 
 from PIL import Image
 
@@ -20,145 +21,163 @@ def asset(path):
 
 
 def icon(name):
-    return f'<svg class="site-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#{name}"></use></svg>'
+    return f'<svg class="icon" aria-hidden="true"><use href="assets/ui-icons.svg#{name}"></use></svg>'
 
 
-def copyblock(label, body, plain, extra=''):
-    """A canvas block with a label and a copy button that copies `plain`, the text as an editor would paste it."""
-    return (f'<div class="fs-canvas pk-copy {extra}"><div class="pk-copy-head"><span class="pk-label">{label}</span>'
-            f'<button class="fs-strap small" data-copy-text="{E(plain)}">copy</button></div>{body}</div>')
+def shell(tag):
+    """The site's own header or footer, read from the Farmion page so every page has the same one."""
+    page = (ROOT.parent / 'farmion/index.html').read_text(encoding='utf-8')
+    part = re.search(rf'<{tag} class="(?:top|foot)">.*?</{tag}>', page, re.S).group(0)
+    return part.replace(' aria-current="page"', '').replace('<a href="../press/">Press</a>', '<a href="../press/" aria-current="page">Press</a>')
+
+
+LAZY = ' loading="lazy"'
+
+
+def copy(text, label='Copy'):
+    """A button that copies `text` as an editor would paste it."""
+    return f'<button type="button" class="pk-copy" data-copy-text="{E(text)}">{label}</button>'
+
+
+def size(path):
+    n = (ROOT / path).stat().st_size
+    return f'{n / 1e6:.1f} MB' if n > 1e6 else f'{max(1, round(n / 1e3))} KB'
+
+
+def picture(src, alt, extra=''):
+    w, h = Image.open((ROOT / src).resolve()).size
+    return f'<img src="{src}" alt="{alt}" width="{w}" height="{h}"{extra}>'
 
 
 def page_html(C):
-    steam = C['steam']
-    facts = copyblock('fact sheet',
-                      '<dl class="pk-facts">' + ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in C['facts']) + '</dl>',
-                      '\n'.join(f'{k}: {v}' for k, v in C['facts']))
-    short = copyblock('short description', f'<p>{E(C["short"])}</p>', C['short'])
-    long = copyblock('long description', ''.join(f'<p>{E(p)}</p>' for p in C['long'].split('\n\n')), C['long'])
-    features = ''.join(copyblock(E(t.lower()), f'<p>{E(b)}</p>', f'{t}\n{b}', 'pk-feature') for t, b in C['features'])
-    features_all = '\n\n'.join(f'{t}\n{b}' for t, b in C['features'])
-    patches = copyblock('in the game',
-                        '<ul class="pk-patches">' + ''.join(f'<li>{E(item)}</li>' for item in C['in_game']) + '</ul>',
-                        '\n'.join(f'- {item}' for item in C['in_game']))
-    studio = copyblock('studio bio', f'<p>{E(C["studio_copy"])}</p>', C['studio_copy'])
-    link_rows = ([('Steam', steam), ('Website', C['website']), ('Discord', C['discord'])]
-                 + [(x['name'], x['url']) for x in C['socials']])
-    links = copyblock('links',
-                      '<dl class="pk-facts">' + ''.join(
-                          f'<div><dt>{E(n)}</dt><dd><a href="{E(u)}" target="_blank" rel="noopener">{E(u.replace("https://", "").replace("www.", ""))}</a></dd></div>'
-                          for n, u in link_rows)
-                      + f'<div><dt>Press contact</dt><dd><a href="mailto:{C["contact"]}">{C["contact"]}</a></dd></div></dl>',
-                      '\n'.join(f'{n}: {u}' for n, u in link_rows) + f'\nPress contact: {C["contact"]}')
-    socials = ''.join(f'<a class="fs-icon-link" href="{E(x["url"])}" aria-label="{E(x["name"])}" title="{E(x["name"].lower())}" target="_blank" rel="noopener">{icon(x["icon"])}</a>' for x in C['socials'])
+    facts = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in C['facts'])
+    facts_text = '\n'.join(f'{k}: {v}' for k, v in C['facts'])
+    features = ''.join(f'<div><h3>{E(t)}</h3><p>{E(b)}</p></div>' for t, b in C['features'])
+    features_text = '\n\n'.join(f'{t}\n{b}' for t, b in C['features'])
 
-    shots = []
-    for s in C['screenshots']:
-        src = f'assets/screenshots/steam-{s["id"]:02d}.jpg'
-        w, h = Image.open(ROOT / src).size
-        shots.append(
-            f'<figure class="fs-shot" data-src="{src}" data-title="{E(s["title"].lower())}" data-caption="{E(s["caption"])}">'
-            f'<div class="fs-pocket"><button aria-label="Enlarge: {E(s["title"])}"><img src="{src}" alt="{E(s["caption"])}" width="{w}" height="{h}" loading="lazy"></button></div>'
-            f'<figcaption><span>{E(s["title"].lower())}</span><a href="{src}" download="farmion-{s["name"]}.jpg" aria-label="Download {E(s["title"])}">jpg</a></figcaption></figure>')
+    tiles = ''.join(
+        f'<li><a href="downloads/{file}" download><span class="pk-tile {kind}">{art}</span>'
+        f'<strong>{name}</strong><small>{what}, {size("downloads/" + file)}</small>{icon("download")}</a></li>'
+        for file, name, what, kind, art in [
+            ('Farmion-Press-Assets.zip', 'Everything', 'ZIP', 'is-sky', picture('../assets/farmion/lineup-s.webp', '')),
+            ('Farmion-Screenshots.zip', 'Screenshots', 'ZIP', 'is-photo', picture('../assets/farmion/village-s.webp', '')),
+            ('Farmion-Logos.zip', 'Logos', 'ZIP', 'is-grass', picture('../assets/farmion/logo.webp', '')),
+            ('Farmion-Press-Kit.pdf', 'Press kit', 'PDF', 'is-page', picture('assets/pdf-cover.webp', '')),
+        ])
 
-    logos = []
-    for file, title, note in [
-        ('farmion-logo.png', 'farmion logo', 'transparent png'),
-        ('chicken.png', 'chicken', 'mascot, transparent png'),
-        ('studio-logo.png', 'studio logo', 'transparent png'),
-        ('studio-mascot.png', 'baer &amp; hoggo', 'mascot, transparent png'),
-    ]:
-        w, h = Image.open(ROOT / 'assets/brand' / file).size
-        logos.append(
-            f'<figure class="pk-logo"><div class="fs-pocket"><img src="assets/brand/{file}" alt="" width="{w}" height="{h}" loading="lazy"></div>'
-            f'<figcaption><span>{title}<small>{note}</small></span><a href="assets/brand/{file}" download>png</a></figcaption></figure>')
+    shots = ''
+    for s in C['gallery']:
+        src = f'assets/screenshots/farmion-{s["name"]}.jpg'
+        small = f'../assets/farmion/{s["name"]}.webp'
+        title = E(s['title'])
+        shots += (f'<li class="is-{s["name"]}"><button type="button" class="shot" data-full="{src}" data-words="{title}" aria-label="Enlarge: {title}">'
+                  f'{picture(small, E(s["caption"]), LAZY)}<span>{title}</span></button>'
+                  f'<a class="pk-get" href="{src}" download="farmion-{s["name"]}.jpg" aria-label="Download: {title}">{icon("download")}</a></li>')
+
+    logos = ''.join(
+        f'<li><a href="assets/brand/{file}" download><span class="pk-tile {kind}">{picture("assets/brand/" + file, "", LAZY)}</span><strong>{title}</strong><small>PNG, {size("assets/brand/" + file)}</small>{icon("download")}</a></li>'
+        for file, title, kind in [
+            ('farmion-logo.png', 'Farmion logo', 'is-grass'),
+            ('chicken.png', 'Farmion chicken', 'is-sky'),
+            ('studio-logo.png', 'Studio logo', 'is-paper'),
+            ('studio-mascot.png', 'Studio mascots', 'is-plum'),
+        ])
 
     team = ''.join(
-        f'<div class="fs-canvas pk-person"><strong>{E(p["name"])}</strong>'
-        f'<svg class="site-flag" role="img" aria-label="{E(p["country"])}" viewBox="0 0 16 11"><use href="assets/ui-icons.svg#{p["flag"]}"></use></svg>'
-        f'<span>{E(p["role"])}</span>'
-        + (f'<a href="{E(p["linkedin"])}" target="_blank" rel="noopener">linkedin</a>' if 'linkedin' in p else '')
+        f'<div class="person"><svg class="flag" role="img" aria-label="{E(p["country"])}" viewBox="0 0 16 11"><use href="assets/ui-icons.svg#{p["flag"]}"></use></svg>'
+        f'<div><h3>{E(p["name"])}</h3><p>{E(p["role"])}</p></div>'
+        + (f'<a href="{E(p["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>' if 'linkedin' in p else '')
         + '</div>' for p in C['team'])
+    links = [('steam', 'Steam', C['steam']), ('discord', 'Discord', C['discord'])] + [(x['icon'], x['name'], x['url']) for x in C['socials']]
+    follow = ''.join(f'<a href="{E(u)}" target="_blank" rel="noopener">{icon(i)}{E(n)}</a>' for i, n, u in links)
 
-    return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The Farmion press kit: facts, screenshots, logos and contact details from Baer &amp; Hoggo OÜ.">
-<meta name="theme-color" content="#a3def4"><title>Farmion Press Kit | Baer &amp; Hoggo OÜ</title>
-<link rel="canonical" href="https://baerandhoggo.com/press/">
-<link rel="icon" href="assets/brand/chicken.png">
-<link rel="preload" href="assets/fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/fonts/Baloo2.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="{asset('shared.css')}"><link rel="stylesheet" href="{asset('styles.css')}"><script src="{asset('app.js')}" defer></script></head>
-<body class="farmion-site"><a class="fs-skip" href="#main">Skip to press kit</a>
-<header class="fs-sky">
-  <nav class="fs-wrap fs-toplinks" aria-label="Farmion links">
-    <a class="fs-strap small fs-toplink-label" href="../#farmion"><span>← farmion</span></a>
-    <a class="fs-icon-link" href="{steam}" aria-label="Steam" title="steam" target="_blank" rel="noopener">{icon('steam')}</a>
-    <a class="fs-icon-link" href="{C['discord']}" aria-label="Discord" title="discord" target="_blank" rel="noopener">{icon('discord')}</a>
-  </nav>
-  <div class="fs-wrap fs-hero">
-    <h1 class="pk-title"><a href="../#farmion" class="pk-logo-link"><img src="assets/brand/farmion-logo.png" alt="Farmion" width="1280" height="720"></a><span class="fs-tape">press kit</span></h1>
-    <div class="fs-actions">
-      <a class="fs-brass" href="downloads/Farmion-Press-Assets.zip" download>{icon('download')}<span>download everything</span></a>
-      <a class="fs-strap" href="downloads/Farmion-Press-Kit.pdf" download>{icon('press')}<span>pdf</span></a>
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmion Press Kit | Baer &amp; Hoggo OÜ</title>
+  <meta name="description" content="The Farmion press kit: facts, screenshots, logos and contact details from Baer &amp; Hoggo OÜ.">
+  <meta name="theme-color" content="#1273c4">
+  <link rel="canonical" href="https://baerandhoggo.com/press/">
+  <meta property="og:image" content="https://baerandhoggo.com/assets/og/farmion.jpg">
+  <link rel="icon" type="image/png" href="../assets/bh-icon.png">
+  <link rel="preload" href="../assets/fonts/Baloo2.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../assets/fonts/Nunito.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="{asset('../css/site.css')}">
+  <link rel="stylesheet" href="{asset('styles.css')}">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="{asset('../js/site.js')}"></script>
+  <script src="{asset('app.js')}" defer></script>
+</head>
+<body class="farmion press">
+<a class="skip" href="#main">Skip to the press kit</a>
+{shell('header')}
+
+<main id="main">
+<section class="pk-hero f-sky">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="pk-hero-text">
+      <h1>{picture('../assets/farmion/logo.webp', 'Farmion')}<span class="pop">Press kit</span></h1>
+      <p class="lead">Screenshots, logos, texts and facts about Farmion. Please credit Baer &amp; Hoggo OÜ.</p>
+      <div class="btns"><a class="btn btn-main" href="downloads/Farmion-Press-Assets.zip" download>{icon('download')}Download everything</a><a class="btn btn-line" href="mailto:{C['contact']}">{icon('mail')}Email us</a></div>
     </div>
-    <p class="pk-credit">Please credit Baer &amp; Hoggo OÜ.</p>
+    <div class="pk-fan" aria-hidden="true">{picture('../assets/farmion/rainbow.webp', '')}{picture('../assets/farmion/village.webp', '')}{picture('../assets/farmion/wave.webp', '')}</div>
   </div>
-</header>
+  <div class="grass" aria-hidden="true"></div>
+</section>
 
-<main id="main" class="fs-wrap">
-  <section class="fs-section" aria-labelledby="about-title"><div class="fs-flap">
-    <h2 id="about-title" class="fs-tape">about</h2>
-    <div class="pk-about">
-      <div class="pk-col">{facts}</div>
-      <div class="pk-col">{short}{long}</div>
+<section class="pk-part pk-sun edge" id="downloads" aria-labelledby="downloads-title"><div class="wrap">
+  <div class="pk-top"><h2 id="downloads-title">Downloads</h2></div>
+  <ul class="pk-tiles">{tiles}</ul>
+</div></section>
+
+<section class="pk-part f-green edge" id="screenshots" aria-labelledby="screenshots-title"><div class="wrap">
+  <div class="pk-top"><h2 class="pop" id="screenshots-title">Screenshots</h2><a class="btn btn-line btn-small" href="downloads/Farmion-Screenshots.zip" download>{icon('download')}All screenshots</a></div>
+  <ul class="pk-shots">{shots}</ul>
+</div></section>
+
+<section class="pk-part f-rose edge" id="logos" aria-labelledby="logos-title"><div class="wrap">
+  <div class="pk-top"><h2 class="pop" id="logos-title">Logos</h2><a class="btn btn-line btn-small" href="downloads/Farmion-Logos.zip" download>{icon('download')}All logos</a></div>
+  <ul class="pk-tiles">{logos}</ul>
+</div></section>
+
+<section class="pk-part pk-read paper edge" id="about" aria-labelledby="about-title"><div class="wrap">
+  <div class="pk-top"><h2 class="title" id="about-title">About Farmion</h2><a class="btn btn-main btn-small" href="downloads/Farmion-Press-Copy.txt" download>{icon('download')}All texts</a></div>
+  <div class="pk-about">
+    <div class="pk-facts"><div class="pk-head"><h3>Facts</h3>{copy(facts_text)}</div><dl>{facts}</dl></div>
+    <div class="pk-texts">
+      <div><div class="pk-head"><h3>In short</h3>{copy(C['short'])}</div><p class="pk-big">{E(C['short'])}</p></div>
+      <div><div class="pk-head"><h3>In full</h3>{copy(C['long'])}</div>{''.join(f'<p>{E(p)}</p>' for p in C['long'].split(chr(10) * 2))}</div>
     </div>
-  </div></section>
+  </div>
+  <div class="pk-head pk-line"><h3>Features</h3>{copy(features_text)}</div>
+  <div class="pk-features">{features}</div>
+</div></section>
 
-  <section id="features" class="fs-section" aria-labelledby="features-title"><div class="fs-flap">
-    <div class="fs-flap-head"><h2 id="features-title" class="fs-tape">features</h2><button class="fs-strap small" data-copy-text="{E(features_all)}">copy all</button></div>
-    <div class="pk-features">{features}</div>
-    {patches}
-  </div></section>
-
-  <section class="fs-section" aria-labelledby="trailer-title"><div class="fs-flap">
-    <div class="fs-flap-head"><h2 id="trailer-title" class="fs-tape">trailer</h2><a href="https://youtu.be/qbWGLGrDzVk" target="_blank" rel="noopener">youtube</a></div>
-    <div class="fs-pocket"><iframe class="pk-video" src="https://www.youtube-nocookie.com/embed/qbWGLGrDzVk" title="Farmion gameplay trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  </div></section>
-
-  <section id="screenshots" class="fs-section" aria-labelledby="screenshots-title"><div class="fs-flap">
-    <div class="fs-flap-head"><h2 id="screenshots-title" class="fs-tape">screenshots</h2><a href="downloads/Farmion-Screenshots.zip" download>all 21 as zip</a></div>
-    <div class="fs-shots">{''.join(shots)}</div>
-  </div></section>
-
-  <section id="downloads" class="fs-section" aria-labelledby="logos-title"><div class="fs-flap">
-    <div class="fs-flap-head"><h2 id="logos-title" class="fs-tape">logos</h2><a href="downloads/Farmion-Logos.zip" download>all as zip</a></div>
-    <div class="pk-logos">{''.join(logos)}</div>
-  </div></section>
-
-  <section id="studio" class="fs-section" aria-labelledby="studio-title"><div class="fs-flap">
-    <h2 id="studio-title" class="fs-tape">studio</h2>
-    {studio}
-    <div class="pk-team">{team}</div>
-  </div></section>
-
-  <section id="contact" class="pk-contact" aria-labelledby="contact-title">
-    <img src="assets/brand/chicken.png" alt="" width="1024" height="1024" loading="lazy">
-    <div><h2 id="contact-title">Press contact</h2><a class="pk-email" href="mailto:{C['contact']}">{C['contact']}</a><div class="fs-socials">{socials}</div></div>
-  </section>
-  <section class="fs-section" aria-label="Links"><div class="fs-flap">{links}</div></section>
+<section class="pk-part pk-studio edge" id="contact" aria-labelledby="contact-title"><div class="wrap">
+  <div class="pk-contact">
+    <div>
+      <h2 class="title" id="contact-title">Press contact</h2>
+      <a class="pk-mail" href="mailto:{C['contact']}">{C['contact']}</a>
+      <p>{E(C['studio_copy'])}</p>
+    </div>
+    <div class="people">{team}</div>
+  </div>
+  <div class="follow-row">{follow}</div>
+</div></section>
 </main>
 
-<footer class="fs-footer"><div class="fs-wrap">
-  <span class="site-identity"><span>© 2026 Baer &amp; Hoggo OÜ</span><span class="site-countries"><span><svg class="site-flag" role="img" aria-label="Netherlands" viewBox="0 0 16 11"><use href="assets/ui-icons.svg#nl"></use></svg></span><span><svg class="site-flag" role="img" aria-label="Estonia" viewBox="0 0 16 11"><use href="assets/ui-icons.svg#ee"></use></svg></span></span></span>
-  <nav aria-label="Footer"><a href="../#farmion">website</a><a href="../privacy/">privacy</a><span>facts checked {C['verified']}</span></nav>
-</div></footer>
+{shell('footer')}
 
-<dialog id="lightbox" class="fs-lightbox" aria-labelledby="lightbox-title">
-  <div class="fs-lightbox-bar"><strong id="lightbox-title" class="fs-tape"></strong><div><button class="fs-strap small" id="previous" aria-label="Previous screenshot">←</button><button class="fs-strap small" id="next" aria-label="Next screenshot">→</button><a class="fs-brass small" id="lightbox-download" download>jpg</a><button class="fs-strap small" id="lightbox-close">close</button></div></div>
-  <img id="lightbox-image" alt="">
+<dialog id="viewer" aria-label="Screenshot viewer">
+  <div class="dialog-bar"><p></p><div><a download>Download</a><button type="button" data-go="-1" aria-label="Previous screenshot">←</button><button type="button" data-go="1" aria-label="Next screenshot">→</button><button type="button" data-close>Close</button></div></div>
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
 </dialog>
-</body></html>
-'''
+</body>
+</html>
+"""
 
 
 if __name__ == '__main__':

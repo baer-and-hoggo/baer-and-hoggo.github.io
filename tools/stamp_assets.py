@@ -1,25 +1,31 @@
-"""Tags the stylesheets and scripts the hand-written pages load with their content hash.
+"""Tags the stylesheets, scripts, pictures and clips the pages load with their content hash.
 
-The CDN in front of GitHub Pages lets browsers keep CSS and JS for hours, so an untagged
-deploy shows visitors a new page on old styles. Run after editing any of them:
-`python tools/stamp_assets.py`. The press page is tagged by tools/presskit/page.py.
+The CDN in front of GitHub Pages lets browsers keep files for hours, so an untagged
+deploy shows visitors a new page on old styles and old pictures. Run after changing any of them, and
+after tools/site/pages.py and tools/presskit/page.py, which write the pages untagged:
+`python tools/stamp_assets.py`.
 """
 from pathlib import Path
 import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / 'index.html', ROOT / 'privacy' / 'index.html']
+PAGES = [ROOT / 'index.html', ROOT / 'farmion' / 'index.html', ROOT / 'widdershins' / 'index.html', ROOT / 'press' / 'index.html',
+         ROOT / 'privacy' / 'index.html']
 ASSET = re.compile(r'(href|src)="((?:\.\./)*(?:[\w-]+/)*[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 
 
-def stamp_page(page):
-    def stamp(match):
-        attribute, path = match.group(1), match.group(2)
-        digest = hashlib.sha1((page.parent / path).resolve().read_bytes()).hexdigest()[:10]
-        return f'{attribute}="{path}?v={digest}"'
+MEDIA = re.compile(r'\b(src|srcset|poster|data-full)="([^"]+)"')
+PICTURE = re.compile(r'((?:\.\./)*(?:[\w-]+/)*[\w.-]+\.(?:webp|png|jpg|mp4))(?:\?v=[0-9a-f]+)?')
 
-    page.write_text(ASSET.sub(stamp, page.read_text(encoding='utf-8')), encoding='utf-8')
+
+def stamp_page(page):
+    def tagged(path):
+        return f'{path}?v={hashlib.sha1((page.parent / path).resolve().read_bytes()).hexdigest()[:10]}'
+
+    html = ASSET.sub(lambda m: f'{m[1]}="{tagged(m[2])}"', page.read_text(encoding='utf-8'))
+    html = MEDIA.sub(lambda m: f'{m[1]}="{PICTURE.sub(lambda p: tagged(p[1]), m[2])}"', html)
+    page.write_text(html, encoding='utf-8')
 
 
 for page in PAGES:

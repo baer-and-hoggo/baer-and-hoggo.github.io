@@ -1,11 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Baer &amp; Hoggo OÜ | Farmion</title>
-  <meta name="description" content="A tiny game studio consisting of 2 friends working on Farmion, a cozy voxel farming &amp; life sim game.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baer &amp; Hoggo | Independent game studio</title>
+  <meta name="description" content="Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Widdershins.">
+  <meta name="theme-color" content="#150e1e">
   <link rel="canonical" href="https://baerandhoggo.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baer &amp; Hoggo">
+  <meta property="og:title" content="Baer &amp; Hoggo | Independent game studio">
+  <meta property="og:description" content="Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Widdershins.">
+  <meta property="og:url" content="https://baerandhoggo.com/">
+  <meta property="og:image" content="https://baerandhoggo.com/assets/og/home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/bh-icon.png">
+  <link rel="preload" href="assets/fonts/Rakkas.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Nunito.woff" as="font" type="font/woff" crossorigin>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -21,176 +32,99 @@
     ]
   }
   </script>
-  <link id="site-favicon" rel="icon" type="image/png" href="assets/bh-icon.png">
-  <link rel="preload" href="press/assets/fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="press/assets/fonts/Baloo2.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="press/assets/fonts/fonts.css?v=04cfd81e89">
-  <link rel="stylesheet" href="style.css?v=0c8cd7da29">
-  <link rel="stylesheet" href="press/shared.css?v=737d370ce6">
-  <link rel="stylesheet" href="farmion.css?v=78fe9db30a">
-  
-  <!-- Three.js for 3D Voxel Transition Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=55a137639d">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/site.js?v=39359d235c"></script>
 </head>
-<body>
-
-  <!-- Fullscreen WebGL Voxel Transition Canvas -->
-  <canvas id="voxel-canvas"></canvas>
-
-  <!-- =========================================================================
-       1. STUDIO VIEW (Minimalist Landing Page)
-       ========================================================================= -->
-  <div id="studio-view">
-    <main class="container">
-      <div class="logo-wrapper">
-        <picture>
-          <source srcset="logo.svg" type="image/svg+xml">
-          <img src="logo.png" alt="Baer &amp; Hoggo OÜ" class="logo">
-        </picture>
-      </div>
-
-      <p class="description">
-        A tiny game studio consisting of 2 friends working on <strong>Farmion</strong>, a cozy voxel farming &amp; life sim game.
-      </p>
-
-      <div class="links">
-        <button type="button" class="btn btn-primary" id="btn-discover-farmion">
-          <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.005.105.005.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 12-5.373 12-12s-5.373-12-12-12zM8.54 18.068c0-.986.797-1.785 1.785-1.785.986 0 1.785.799 1.785 1.785 0 .988-.799 1.785-1.785 1.785-.988 0-1.785-.797-1.785-1.785zm7.4-6.84c-1.258 0-2.278-1.021-2.278-2.278 0-1.258 1.02-2.279 2.278-2.279 1.257 0 2.279 1.021 2.279 2.279 0 1.257-1.022 2.278-2.279 2.278z"/></svg>
-          <span>Discover Farmion</span>
-        </button>
-        <a href="press/" class="btn site-text-link"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#press"></use></svg><span>Press kit</span></a>
-        <a href="mailto:jjvanvliet@protonmail.com" class="btn">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          <span>Contact</span>
-        </a>
-      </div>
-
-      <div class="flags" aria-label="Netherlands &amp; Estonia">
-        <svg class="flag" viewBox="0 0 16 11" width="20" height="14" role="img" aria-label="Netherlands" title="Netherlands">
-          <rect width="16" height="11" fill="#21468B"/>
-          <rect width="16" height="7.333" fill="#FFFFFF"/>
-          <rect width="16" height="3.667" fill="#AE1C28"/>
-        </svg>
-        <svg class="flag" viewBox="0 0 16 11" width="20" height="14" role="img" aria-label="Estonia" title="Estonia">
-          <rect width="16" height="11" fill="#FFFFFF"/>
-          <rect width="16" height="7.333" fill="#000000"/>
-          <rect width="16" height="3.667" fill="#0072CE"/>
-        </svg>
-      </div>
-
-      <footer>
-        &copy; <span class="year-span"></span> Baer &amp; Hoggo OÜ · <a href="privacy/">Privacy</a>
-      </footer>
-    </main>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="top-logo" href="./"><img src="assets/brand/logo-white.webp?v=fd5a827877" alt="Baer &amp; Hoggo Games, home" width="760" height="575"></a>
+    <button type="button" class="top-menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+    <nav class="top-nav" id="menu" aria-label="Main">
+      <div class="top-games"><button type="button" aria-expanded="false" aria-controls="games-list">Games</button><ul id="games-list"><li><a href="farmion/"><img src="assets/farmion/wave-s.webp?v=739baa7fa5" alt="" width="800" height="450" loading="lazy"><span><strong>Farmion</strong>Farming and life sim</span></a></li><li><a href="widdershins/"><img src="assets/widdershins/game/city-s.webp?v=b475b9ef2f" alt="" width="900" height="506" loading="lazy"><span><strong>Widdershins</strong>Horde strategy</span></a></li></ul></div>
+      <a href="#studio">Studio</a>
+      <a href="press/">Press</a>
+      <a class="only-phone" href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener">Wishlist Farmion</a>
+    </nav>
+    <a class="btn btn-main btn-steam btn-small" href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#steam"></use></svg>Wishlist Farmion</a>
   </div>
+</header>
 
-  <!-- Farmion game page -->
-  <div id="farmion-view" class="farmion-site" style="display:none">
-    <a class="fs-skip" href="#farmion-main">Skip to Farmion</a>
-    <header id="farmion" class="fs-sky">
-      <nav class="fs-wrap fs-toplinks" aria-label="Farmion links">
-        <a class="fs-strap small fs-toplink-label" href="press/"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#press"></use></svg><span>press kit</span></a>
-        <a class="fs-icon-link" href="https://store.steampowered.com/app/2426390/Farmion/" aria-label="Steam" title="steam" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#steam"></use></svg></a>
-        <a class="fs-icon-link" href="https://discord.gg/mbnb2mC4K5" aria-label="Discord" title="discord" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#discord"></use></svg></a>
-      </nav>
-      <div class="fs-wrap fs-hero">
-        <h1 class="fp-logo"><img class="farm-logo-img" src="assets/farmion-logo.png" alt="Farmion" width="1280" height="720"></h1>
-        <p class="fp-tagline">A cozy voxel farming game. Grow crops, run little shops and play with friends.</p>
-        <div class="fs-actions">
-          <a class="fs-brass" href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#steam"></use></svg><span>wishlist on steam</span></a>
-        </div>
-        <p class="fp-when">Q1 2027 · Price TBD</p>
-      </div>
-    </header>
+<main id="main">
+<section class="hero hero-wall">
+    <div class="art"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/home/wall-tall.webp?v=f44e7dbbb2"><img src="assets/home/wall.webp?v=752358325f" alt="" width="2240" height="1260" fetchpriority="high"></picture></div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <img class="wall-logo" src="assets/brand/logo-white.webp?v=fd5a827877" alt="Baer &amp; Hoggo Games" width="760" height="575" fetchpriority="high">
+      <h1>We make games.</h1>
+      <p>Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia.</p>
+      <div class="btns"><a class="btn btn-main" href="#games">Our games</a><a class="btn btn-line" href="https://discord.gg/mbnb2mC4K5" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#discord"></use></svg>Join our Discord</a></div>
+    </div>
+</section>
 
-    <main id="farmion-main" class="fs-wrap">
-      <section id="farmion-trailer" class="fs-section fp-trailer" aria-labelledby="farmion-trailer-title">
-        <div class="fs-flap">
-          <h2 id="farmion-trailer-title" class="fs-tape">trailer</h2>
-          <div class="fs-pocket"><iframe src="https://www.youtube-nocookie.com/embed/qbWGLGrDzVk" title="Farmion gameplay trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        </div>
-      </section>
-
-      <section class="fs-section" aria-label="What you do">
-        <div class="fp-things">
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">farm through the seasons</h2>
-            <p>Shape the land and plant crops, trees and flowers. Keep livestock and look after them. Rain, snow and wind change the farm through the year, and greenhouses let you grow in any season.</p>
-          </article>
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">build a village</h2>
-            <p>Markets sell your produce over time, processors refine it into new goods and stockpiles add storage. Nicer surroundings make buildings better, so a pretty market holds more stock.</p>
-          </article>
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">run your own businesses</h2>
-            <p>Cook dishes in a café, buffet or restaurant for the big money, sell raw produce fast in a grocery store, or arrange bouquets in a flower shop to earn prestige. Each business has its own skill tree.</p>
-          </article>
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">let the robots help</h2>
-            <p>Set up FarmBot drones to tend your fields, so you can spend your time where you want it.</p>
-          </article>
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">make it home</h2>
-            <p>Build and furnish your own house, then decorate the farm with roads, lights, fences, decorations and pets.</p>
-          </article>
-          <article class="fs-flap fp-thing">
-            <h2 class="fs-tape">do it together</h2>
-            <p>Play solo or with friends in online co-op. The farm level decides what everyone can build, quests push the farm forward, and your own progress extends your tractor&#x27;s reach. The farm keeps going while you&#x27;re offline.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="fs-section" aria-labelledby="farmion-ingame-title">
-        <div class="fs-flap">
-          <h2 id="farmion-ingame-title" class="fs-tape">in the game</h2>
-          <ul class="fp-patches"><li>landscaping</li><li>seasons &amp; weather</li><li>crops, trees &amp; flowers</li><li>livestock</li><li>farm quests</li><li>farmbot drones</li><li>villages &amp; markets</li><li>processors</li><li>café, buffet &amp; restaurant</li><li>grocery store</li><li>flower shop</li><li>your own home</li><li>stockpiles</li><li>farm levels</li><li>skill trees</li><li>greenhouses</li><li>offline progress</li><li>roads, lights &amp; fences</li><li>decorations</li><li>pets</li><li>solo or co-op</li></ul>
-        </div>
-      </section>
-
-      <section id="farmion-screenshots" class="fs-section" aria-labelledby="farmion-screenshots-title">
-        <div class="fs-flap">
-          <div class="fs-flap-head"><h2 id="farmion-screenshots-title" class="fs-tape">screenshots</h2><a href="press/#screenshots">more in the press kit</a></div>
-          <div class="fs-shots">
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: tractor in the fields"><img src="press/assets/screenshots/steam-00.jpg" alt="A red tractor among golden crops, with a windmill beyond the field." width="1920" height="1080" loading="lazy"></button></div><figcaption>tractor in the fields</figcaption></figure>
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: flower garden"><img src="press/assets/screenshots/steam-05.jpg" alt="A farmer beside a flower-filled garden and pergola." width="1920" height="1080" loading="lazy"></button></div><figcaption>flower garden</figcaption></figure>
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: the shops"><img src="press/assets/screenshots/steam-06.jpg" alt="A flower shop and supermarket on the farm." width="1920" height="1080" loading="lazy"></button></div><figcaption>the shops</figcaption></figure>
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: greenhouse"><img src="press/assets/screenshots/steam-02.jpg" alt="Plants and produce inside a greenhouse." width="1920" height="1025" loading="lazy"></button></div><figcaption>greenhouse</figcaption></figure>
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: sunflowers by the pond"><img src="press/assets/screenshots/steam-14.jpg" alt="Sunflowers growing beside a pond." width="1920" height="1080" loading="lazy"></button></div><figcaption>sunflowers by the pond</figcaption></figure>
-            <figure class="fs-shot fp-shot"><div class="fs-pocket"><button aria-label="Enlarge: winter"><img src="press/assets/screenshots/steam-11.jpg" alt="Red farm buildings in a snowy scene." width="1920" height="1080" loading="lazy"></button></div><figcaption>winter</figcaption></figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="fp-follow" aria-labelledby="farmion-follow-title">
-        <img class="fp-chicken" src="assets/chicken.png" alt="" width="1024" height="1024" loading="lazy">
-        <div>
-          <h2 id="farmion-follow-title">Follow Farmion</h2>
-          <div class="fs-actions">
-            <a class="fs-brass" href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#steam"></use></svg><span>wishlist on steam</span></a>
-            <a class="fs-strap" href="https://discord.gg/mbnb2mC4K5" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#discord"></use></svg><span>join discord</span></a>
-          </div>
-          <div class="fs-socials"><a class="fs-icon-link" href="https://x.com/BaerAndHoggo" aria-label="X" title="x" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#x"></use></svg></a><a class="fs-icon-link" href="https://www.tiktok.com/@baerandhoggo" aria-label="TikTok" title="tiktok" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#tiktok"></use></svg></a><a class="fs-icon-link" href="https://www.instagram.com/baerandhoggo.games/" aria-label="Instagram" title="instagram" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#instagram"></use></svg></a><a class="fs-icon-link" href="https://www.youtube.com/@BaerAndHoggo" aria-label="YouTube" title="youtube" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#youtube"></use></svg></a><a class="fs-icon-link" href="https://www.reddit.com/r/farmion/" aria-label="Reddit" title="reddit" target="_blank" rel="noopener"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="press/assets/ui-icons.svg#reddit"></use></svg></a></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="fs-footer"><div class="fs-wrap">
-      <span class="site-identity"><span>© <span class="year-span"></span> Baer &amp; Hoggo OÜ</span><span class="site-countries"><span><svg class="site-flag" role="img" aria-label="Netherlands" viewBox="0 0 16 11"><use href="press/assets/ui-icons.svg#nl"></use></svg></span><span><svg class="site-flag" role="img" aria-label="Estonia" viewBox="0 0 16 11"><use href="press/assets/ui-icons.svg#ee"></use></svg></span></span></span>
-      <nav aria-label="Footer"><a href="press/">press kit</a><a href="mailto:baerandhoggo@gmail.com">contact</a><a href="privacy/">privacy</a><a href="#" id="link-return-studio">studio</a></nav>
-    </div></footer>
-
-    <dialog id="farmion-lightbox" class="fs-lightbox" aria-labelledby="farmion-lightbox-title">
-      <div class="fs-lightbox-bar"><strong id="farmion-lightbox-title" class="fs-tape"></strong><div><button class="fs-strap small" id="farmion-lightbox-prev" aria-label="Previous screenshot">←</button><button class="fs-strap small" id="farmion-lightbox-next" aria-label="Next screenshot">→</button><button class="fs-strap small" id="farmion-lightbox-close">close</button></div></div>
-      <img id="farmion-lightbox-image" alt="">
-    </dialog>
+<div id="games">
+<section class="band band-farmion farmion edge" id="farmion" aria-label="Farmion">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap band-row">
+    <div class="band-text">
+      <h2><img src="assets/farmion/logo.webp?v=dce2a9d052" alt="Farmion" width="1210" height="308" class="logo-farmion" loading="lazy"></h2>
+      <p class="lead">Grow crops, raise animals and build a village. Play alone or with friends online.</p>
+      <ul class="tags"><li>Windows PC on Steam</li><li>Planned for Q1 2027</li></ul>
+      <div class="btns"><a class="btn btn-main" href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#steam"></use></svg>Wishlist on Steam</a><a class="btn btn-line" href="farmion/">More about Farmion</a></div>
+    </div>
+    <div class="lineup"><img src="assets/farmion/lineup.webp?v=4555f5231e" srcset="assets/farmion/lineup-s.webp?v=8ebd9f5862 860w, assets/farmion/lineup.webp?v=4555f5231e 1700w" sizes="(max-width: 899px) 100vw, 60vw" alt="The farmer with an alpaca, a cow, a sheep, a reindeer, a goat and a row of small animals" width="1700" height="904" loading="lazy"></div>
   </div>
+  <div class="grass" aria-hidden="true"></div>
+</section>
 
-  <script>document.querySelectorAll('.year-span').forEach(el => { el.textContent = new Date().getFullYear(); });</script>
+<section class="band band-widdershins widdershins" id="widdershins" aria-label="Widdershins">
+    <div class="art"><img src="assets/widdershins/game/beasts.webp?v=d95ae7cd02" srcset="assets/widdershins/game/beasts-s.webp?v=162031d4fe 900w, assets/widdershins/game/beasts.webp?v=d95ae7cd02 1920w" sizes="(max-width: 899px) 240vw, 100vw" alt="" width="1920" height="1080" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <div class="band-text">
+        <h2><img src="assets/widdershins/wordmark.webp?v=815bccb717" alt="Widdershins" width="1200" height="396" class="logo-widdershins" loading="lazy"></h2>
+        <p class="lead">Command armies of up to 100,000 soldiers and fight the endless horde.</p>
+        <ul class="tags"><li>Horde strategy game</li><li>In development</li></ul>
+        <div class="btns"><a class="btn btn-main" href="widdershins/">More about Widdershins</a></div>
+      </div>
+    </div>
+</section>
+</div>
 
-  <!-- Voxel Transition Engine -->
-  <script src="voxel-image-data.js?v=256c7810cb"></script>
-  <script src="voxel-farmion-data.js?v=6f1b4f2a29"></script>
-  <script src="voxel-transition.js?v=2c8abb8a47"></script>
-  <script src="farmion.js?v=9a67938d24" defer></script>
+<section class="studio" id="studio" aria-labelledby="studio-title">
+  <div class="wrap studio-row">
+    <div class="copy">
+      <h2 class="title" id="studio-title">The studio</h2>
+      <p class="lead">Baer &amp; Hoggo is a small independent studio in the European Union, run by Jesse and Kristo. Questions or ideas? Send us an email.</p>
+      <div class="btns"><a class="btn btn-line" href="mailto:baerandhoggo@gmail.com"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#mail"></use></svg>Email us</a><a class="btn btn-line" href="press/">Press kit</a></div>
+    </div>
+    <div class="people">
+      <div class="person"><svg class="flag" role="img" aria-label="Netherlands" viewBox="0 0 16 11"><use href="press/assets/ui-icons.svg#nl"></use></svg><div><h3>Jesse van Vliet</h3><p>Game developer</p></div><a href="https://www.linkedin.com/in/jesse-j-van-vliet/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="person"><svg class="flag" role="img" aria-label="Estonia" viewBox="0 0 16 11"><use href="press/assets/ui-icons.svg#ee"></use></svg><div><h3>Kristo Hõrrak</h3><p>Game developer</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="follow" aria-labelledby="follow-title">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="follow-title">Follow us</h2><p class="lead">News, pictures and clips from our games.</p></div>
+    <div class="follow-row"><a href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#steam"></use></svg>Steam</a><a href="https://discord.gg/mbnb2mC4K5" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#discord"></use></svg>Discord</a><a href="https://www.youtube.com/@BaerAndHoggo" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#youtube"></use></svg>YouTube</a><a href="https://x.com/BaerAndHoggo" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#x"></use></svg>X</a><a href="https://www.tiktok.com/@baerandhoggo" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#tiktok"></use></svg>TikTok</a><a href="https://www.instagram.com/baerandhoggo.games/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#instagram"></use></svg>Instagram</a><a href="https://www.reddit.com/r/farmion/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="press/assets/ui-icons.svg#reddit"></use></svg>Reddit</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <div><img src="assets/brand/logo-white.webp?v=fd5a827877" alt="Baer &amp; Hoggo" width="760" height="575" loading="lazy"></div>
+      <div><h2>Games</h2><ul><li><a href="farmion/">Farmion</a></li><li><a href="widdershins/">Widdershins</a></li></ul></div>
+      <div><h2>Studio</h2><ul><li><a href="#studio">About us</a></li><li><a href="press/">Press kit</a></li><li><a href="privacy/">Privacy</a></li><li><a href="mailto:baerandhoggo@gmail.com">Email us</a></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://store.steampowered.com/app/2426390/Farmion/" target="_blank" rel="noopener">Steam</a></li><li><a href="https://discord.gg/mbnb2mC4K5" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@BaerAndHoggo" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://x.com/BaerAndHoggo" target="_blank" rel="noopener">X</a></li></ul></div>
+    </div>
+    <div class="foot-end"><span>© 2026 Baer &amp; Hoggo OÜ</span><span>Farmion is published by PlayWay S.A.</span></div>
+  </div>
+</footer>
 </body>
 </html>
