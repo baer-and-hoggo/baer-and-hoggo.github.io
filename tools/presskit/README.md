@@ -39,7 +39,7 @@ No AI-generated gameplay images were added. The new greenhouse frame is a decora
 
 ## Publishing
 
-The existing Pages workflow deploys pushes to `main`. Review the local changes and obtain Jesse's approval before pushing.
+Only the `public` branch goes live: the Pages workflow deploys pushes to it. Pushes to `main` publish nothing. Once the changes on `main` are reviewed and Jesse has approved them, publish with `git push origin main:public`.
 
 The intended press URL is `https://baerandhoggo.com/press/`.
 

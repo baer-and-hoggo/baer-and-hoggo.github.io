@@ -2,11 +2,12 @@
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Only the public branch goes live. Work lands on main, which publishes nothing;
+  # to publish it: git push origin main:public
   push:
-    branches: ["main"]
+    branches: ["public"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Allows you to run this workflow manually from the Actions tab (on the public branch)
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -24,6 +25,7 @@ concurrency:
 jobs:
   # Single deploy job since we're just deploying
   deploy:
+    if: github.ref == 'refs/heads/public'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
