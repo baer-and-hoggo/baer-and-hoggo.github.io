@@ -1,4 +1,4 @@
-"""Tags the stylesheets, scripts, pictures and clips the pages load with their content hash.
+"""Tags the stylesheets, scripts, pictures, clips and downloads the pages load with their content hash.
 
 The CDN in front of GitHub Pages lets browsers keep files for hours, so an untagged
 deploy shows visitors a new page on old styles and old pictures. Run after changing any of them, and
@@ -12,7 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [ROOT / 'index.html', ROOT / 'farmion' / 'index.html', ROOT / 'eternal-tide' / 'index.html', ROOT / 'press' / 'index.html',
          ROOT / 'privacy' / 'index.html']
-ASSET = re.compile(r'(href|src)="((?:\.\./)*(?:[\w-]+/)*[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
+ASSET = re.compile(r'(href|src)="((?:\.\./)*(?:[\w-]+/)*[\w.-]+\.(?:css|js|pdf|zip|txt))(?:\?v=[0-9a-f]+)?"')
 
 
 MEDIA = re.compile(r'\b(src|srcset|poster|data-full)="([^"]+)"')

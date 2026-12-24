@@ -131,7 +131,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .edge { position: relative; isolation: isolate; }
 .edge::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 40px; z-index: 3; background: var(--edge, var(--ink)); mask: url(../assets/farmion/steps.png) 50% 100% / 768px 40px repeat-x; pointer-events: none; }
 .band-eternal-tide { min-height: min(100svh, 980px); display: grid; align-items: center; padding: 96px 0; background: #0e0f22; }
-.band-eternal-tide .art > img { object-position: 60% 42%; }
+.band-eternal-tide .art > img { object-position: 0 42%; } /* a narrower window cuts the right side, so the titan stays clear of the logo */
 .band-eternal-tide .shade { background: linear-gradient(90deg, rgb(14 15 34 / .94), rgb(14 15 34 / .8) 30%, transparent 56%), linear-gradient(transparent 82%, #150e1e); }
 .band-eternal-tide .band-text { max-width: 560px; }
 .band-eternal-tide .lead { color: var(--text); text-shadow: 0 1px 10px rgb(5 6 15 / .8); }
@@ -222,7 +222,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---- Eternal Tide page ---- */
 .hero-city { background: #0e0f22; }
-.hero-city .art > img { object-position: 70% 50%; }
+.hero-city .art > img { object-position: 35% 50%; }
 .hero-city .shade { background: linear-gradient(90deg, rgb(14 15 34 / .82), rgb(14 15 34 / .5) 34%, transparent 58%), linear-gradient(rgb(14 15 34 / .55), transparent 16%, transparent 82%, #0e0f22); }
 .hero-city h1 img { width: min(600px, 86vw); }
 .clips { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 28px; }
