@@ -8,84 +8,154 @@
   ],
   "assets": [
     {
-      "file": "assets/screenshots/farmion-wave.jpg",
+      "file": "assets/screenshots/farmion-tulip-canal.jpg",
       "size": [
         1920,
         1080
       ],
-      "sha256": "3bb960603c31cf6a6c952799b2dfd497b417b034162672b34c67a60faafdc14d",
+      "sha256": "46e42fe4b59e72223c7ff6d98e70ec4115fd6f60e8e8d9ab6bd10bd178883950",
       "kind": "picture from the game",
-      "caption": "The farmer waving from under a rose arch."
+      "caption": "Tulip fields along a canal, with a windmill and snowy mountains behind."
     },
     {
-      "file": "assets/screenshots/farmion-village.jpg",
+      "file": "assets/screenshots/farmion-waterfall-ponds.jpg",
       "size": [
-        1600,
-        900
+        1920,
+        1080
       ],
-      "sha256": "b0b1db3b22484f0cc858fe3354457e21a1ba82922f9e54c02cfc6d79def98dc2",
+      "sha256": "fef93fe9cd16e7bd0e16828a43b12bcdda8819db274ffb0b3f50af088fe5be0b",
       "kind": "picture from the game",
-      "caption": "Village buildings on a green field, among them a town house, cottages and a flower shop."
+      "caption": "Waterfalls running down green terraces from pond to pond."
     },
     {
-      "file": "assets/screenshots/farmion-rainbow.jpg",
+      "file": "assets/screenshots/farmion-wheat-pair.jpg",
       "size": [
-        1600,
-        900
+        1920,
+        1080
       ],
-      "sha256": "af05c1a8de7bfcad537abc66363bccfe8d99d0ccea77a118b5c1f16cad40f15a",
+      "sha256": "52396a434b3dad6e6692663310aa6958ca84486ac3dc4be542bba172f026d72c",
       "kind": "picture from the game",
-      "caption": "A rainbow over the farm after a shower."
+      "caption": "Two players cutting a wheat field with wide harvesters."
     },
     {
-      "file": "assets/screenshots/farmion-tomatoes.jpg",
+      "file": "assets/screenshots/farmion-pumpkin-house.jpg",
       "size": [
-        1600,
-        695
+        1920,
+        1080
       ],
-      "sha256": "1900767d8059eac2b5baf6c0c4f9abd206bad9957f1deb0442757b3e5342edaa",
+      "sha256": "bfa2ce9891f1ee4d0dae97186418cdbbf813c6c9beb2f2ff652ba36a29fd1cbf",
       "kind": "picture from the game",
-      "caption": "The farmer cutting a tall tomato plant, which bursts into blocks."
+      "caption": "The farmer between rows of ripe pumpkins in a greenhouse."
     },
     {
-      "file": "assets/screenshots/farmion-harvest.jpg",
+      "file": "assets/screenshots/farmion-fishing-below-the-falls.jpg",
       "size": [
-        1600,
-        695
+        1920,
+        1080
       ],
-      "sha256": "2edf1333d0c2e28fd8815a86a9fb2a4851caad2189a8071cd55f0bb8fb142210",
+      "sha256": "3f2f1b991269830e99261ceb46ea7f0939cdbb1ebe110da6909ac17adc5f47e5",
       "kind": "picture from the game",
-      "caption": "A sickle sweeping through ripe wheat."
+      "caption": "The farmer catching a carp below a waterfall."
     },
     {
-      "file": "assets/screenshots/farmion-watering.jpg",
+      "file": "assets/screenshots/farmion-first-snow.jpg",
       "size": [
-        1600,
-        695
+        1920,
+        1080
       ],
-      "sha256": "38dade7654791a707d16dac4b38bb09a88e07c840ed616fb0c19efd8f45d1fea",
+      "sha256": "36277b425162dc54e7a347a06c36de466bf7abd4ced37bb6fc8985d5f3cdbd8a",
       "kind": "picture from the game",
-      "caption": "Water spraying over rows of young wheat."
+      "caption": "Snow falling on a red barn, a greenhouse and a pond."
     },
     {
-      "file": "assets/screenshots/farmion-rain.jpg",
+      "file": "assets/screenshots/farmion-turn-the-soil.jpg",
       "size": [
-        1600,
-        900
+        1920,
+        1080
       ],
-      "sha256": "76209c86af945a15f992dce108fdb14d395efa33fe38de4a9761b0b087d8ce92",
+      "sha256": "99ab36c29f5878938002ec848eb09bc342a8fa95c768909654ca103e2b642ef8",
       "kind": "picture from the game",
-      "caption": "Rain falling on a stone road beside a pumpkin field."
+      "caption": "A red tractor pulling a long plough through golden grass."
     },
     {
-      "file": "assets/screenshots/farmion-snow.jpg",
+      "file": "assets/screenshots/farmion-grocery-sale.jpg",
       "size": [
-        1600,
-        900
+        1920,
+        1080
       ],
-      "sha256": "97cf93df669fe139bbb3c72cd5572bf489e5ccf74787ac7857246386f7d32cf1",
+      "sha256": "ddc2d4d2bd51e2d5838747bde24b0c573efb1bc291ada7034629a158408ff0df",
       "kind": "picture from the game",
-      "caption": "Snow falling around a red barn and a silo."
+      "caption": "Weighing vegetables at the grocery store checkout."
+    },
+    {
+      "file": "assets/screenshots/farmion-florist.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "976775f1124a55a940aa3816417da805bb93402c7419b46f949eb91007f25f6b",
+      "kind": "picture from the game",
+      "caption": "Arranging a bouquet in the flower shop."
+    },
+    {
+      "file": "assets/screenshots/farmion-farmer-style.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ac90bcc375001628387178f0cd445308ca68c1b0ffebf07789d17844ef90d243",
+      "kind": "picture from the game",
+      "caption": "Choosing a hat in the wardrobe."
+    },
+    {
+      "file": "assets/screenshots/farmion-orchard-terraces.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "314cda7b16837679c9783515b60b31a414d86d827dc3c7ad02150f1a0528dbb0",
+      "kind": "picture from the game",
+      "caption": "Farmers walking between rows of blossoming and fruiting trees."
+    },
+    {
+      "file": "assets/screenshots/farmion-by-the-lanterns.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "afd7ab93ba5855b09da2c7a09d19009b325869e82c1abd4037245d24a28d3c51",
+      "kind": "picture from the game",
+      "caption": "Two friends sitting on a jetty at night between stone lanterns."
+    },
+    {
+      "file": "assets/screenshots/farmion-corn-maze-night.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1ebc853ec4fc1ae82616591bb35643f4bbaddab13f812b3079514abaa9e7fa29",
+      "kind": "picture from the game",
+      "caption": "A lit corn maze with barns and pumpkins at night."
+    },
+    {
+      "file": "assets/screenshots/farmion-run-the-bridge.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "85aeb5954013d37a7d5e37a2d66de6333719174145cb4629e7166db8b4eabf53",
+      "kind": "picture from the game",
+      "caption": "The farmer on a wooden bridge beside a waterfall."
+    },
+    {
+      "file": "assets/screenshots/farmion-teapot-by-the-daisies.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e67a321e1c735d0c27d2921b87d1abe262f102ef661eef6f35b86059fad3acca",
+      "kind": "picture from the game",
+      "caption": "Placing a teapot planter in a flower garden."
     },
     {
       "file": "assets/brand/farmion-logo.png",

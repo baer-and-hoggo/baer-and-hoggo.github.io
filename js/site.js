@@ -18,9 +18,9 @@ games.addEventListener('focusout', e => games.contains(e.relatedTarget) || list(
 games.addEventListener('keydown', e => { if (e.key === 'Escape' && games.classList.contains('is-open')) { list(false); gamesButton.focus(); } });
 addEventListener('pointerdown', e => games.contains(e.target) || list(false));
 
-// Farmion's weather: a picture for each button.
-for (const box of $$('[data-weather]')) {
-  const pictures = $$('.weather img', box), buttons = $$('.pick button', box);
+// Farmion's seasons: a picture for each button.
+for (const box of $$('[data-seasons]')) {
+  const pictures = $$('.seasons img', box), buttons = $$('.pick button', box);
   buttons.forEach((b, i) => b.addEventListener('click', () => { pictures.forEach((p, k) => p.classList.toggle('is-on', k === i)); buttons.forEach((o, k) => o.setAttribute('aria-pressed', k === i)); }));
 }
 

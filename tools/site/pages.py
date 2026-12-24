@@ -21,7 +21,7 @@ OUT = 'target="_blank" rel="noopener"'
 
 # folder, name, the line under it in the menu, the menu picture
 GAMES = [
-    ('farmion', 'Farmion', 'Farming and life sim', 'assets/farmion/wave-s.webp'),
+    ('farmion', 'Farmion', 'Farming and life sim', 'assets/farmion/tractor-s.webp'),
     ('widdershins', 'Widdershins', 'Horde strategy', 'assets/widdershins/game/city-s.webp'),
 ]
 
@@ -209,7 +209,7 @@ def farmion(r):
             ('Progress while offline', 'Crops keep growing and markets keep selling when you are away.')]
     call = f'<a class="btn btn-main" href="{STEAM}" {OUT}>{icon(r, "steam")}Wishlist on Steam</a>'
     return f'''<section class="hero f-hero">
-    <div class="art">{img(r, 'assets/farmion/wave.webp', '', 'spill', lazy=False)}{img(r, 'assets/farmion/wave.webp', 'A smiling farmer in a straw hat waving from under a rose arch', 'main', lazy=False)}</div>
+    <div class="art">{img(r, 'assets/farmion/farmer.webp', '', 'spill', lazy=False)}{img(r, 'assets/farmion/farmer.webp', 'A laughing farmer holding up a hoe between fields of tulips, with windmills behind', 'main', lazy=False)}</div>
     <div class="shade"></div>
     <div class="wrap">
       <div class="hero-text">
@@ -233,9 +233,9 @@ def farmion(r):
   <div class="wrap">
     <div class="head"><h2 class="pop" id="grow-title">Grow crops</h2><p class="lead">Shape the land, plant your fields, water them and bring in the harvest.</p></div>
     <div class="chores">
-      {fig('tomatoes', 'The farmer cutting a tall tomato plant, which bursts into blocks', 'Pick tomatoes', half)}
-      {fig('harvest', 'A sickle sweeping through ripe wheat', 'Harvest wheat', third)}
-      {fig('watering', 'Water spraying over rows of young wheat', 'Water your crops', third)}
+      {fig('harvest', 'Two tractors with wide harvesters cutting a field of ripe wheat together', 'Harvest wheat', half)}
+      {fig('plough', 'A red tractor pulling a long plough through golden grass', 'Plough your fields', third)}
+      {fig('watering', 'A tractor spraying water over rows of young lettuce', 'Water your crops', third)}
     </div>
   </div>
 </section>
@@ -248,26 +248,26 @@ def farmion(r):
 </section>
 
 <section class="f-full" id="village" aria-labelledby="village-title">
-    <div class="art">{img(r, 'assets/farmion/village.webp', 'Seven village buildings on a green field, among them a town house, cottages and a flower shop')}</div>
+    <div class="art">{img(r, 'assets/farmion/village.webp', 'A village from above, with houses, a town hall, a supermarket and a fountain on the square')}</div>
     <div class="shade"></div>
     <div class="wrap"><h2 class="pop" id="village-title">Build a village</h2><p class="lead">Welcome families, upgrade their homes and unlock landmarks. Buses, hot air balloons and a steam train bring visitors to your shops.</p></div>
 </section>
 
-<section class="f-full f-weather" id="weather" aria-labelledby="weather-title" data-weather>
-    <div class="weather">{img(r, 'assets/farmion/rainbow.webp', 'A rainbow over the farm after a shower', 'is-on')}{img(r, 'assets/farmion/rain.webp', 'Rain falling on a stone road beside a pumpkin field')}{img(r, 'assets/farmion/snow.webp', 'Snow falling around a red barn and a silo')}</div>
+<section class="f-full f-seasons" id="seasons" aria-labelledby="seasons-title" data-seasons>
+    <div class="seasons">{img(r, 'assets/farmion/tulip-canal.webp', 'Tulip fields along a canal in spring, with a windmill', 'is-on')}{img(r, 'assets/farmion/autumn.webp', 'Fields on a hillside in autumn, with orange trees along a stream')}{img(r, 'assets/farmion/first-snow.webp', 'Snow falling on a red barn, a greenhouse and a pond')}</div>
     <div class="shade"></div>
-    <div class="wrap"><h2 class="pop" id="weather-title">Live with the weather</h2><p class="lead">Rain, snow and wind change the farm through the year. Greenhouses let you grow in any season.</p>
-      <div class="pick" role="group" aria-label="Choose the weather"><button type="button" aria-pressed="true">Rainbow</button><button type="button" aria-pressed="false">Rain</button><button type="button" aria-pressed="false">Snow</button></div></div>
+    <div class="wrap"><h2 class="pop" id="seasons-title">Farm through the seasons</h2><p class="lead">Spring flowers, autumn colours and winter snow change the farm through the year. Greenhouses let you grow in any season.</p>
+      <div class="pick" role="group" aria-label="Choose the season"><button type="button" aria-pressed="true">Spring</button><button type="button" aria-pressed="false">Autumn</button><button type="button" aria-pressed="false">Winter</button></div></div>
 </section>
 
 <section class="f-part f-rose edge" id="style" aria-labelledby="style-title">
   <div class="wrap">
     <div class="head"><h2 class="pop" id="style-title">Ride and dress up</h2><p class="lead">Drive tractors, drills, boats and flying machines, and pick your favourite hat.</p></div>
     <div class="four">
-      {shot(r, 'tractor', 'The farmer driving a red tractor', 'Tractor', quarter)}
-      {shot(r, 'drill', 'The farmer riding a yellow machine with a drill on its nose', 'Drill', quarter)}
-      {shot(r, 'hover', 'The farmer hovering over the grass on a red flying machine', 'Flying machine', quarter)}
-      {shot(r, 'boat', 'The farmer steering a small boat through a wheat field', 'Boat', quarter)}
+      {shot(r, 'tractor', 'A laughing farmer waving from a red tractor in front of flower fields', 'Tractor', quarter)}
+      {shot(r, 'harvester', 'A small green tractor cutting a field of corn with a wide harvester', 'Harvester', quarter)}
+      {shot(r, 'flight', 'The farmer flying over the crops on a red machine with four propellers', 'Flying machine', quarter)}
+      {shot(r, 'boat', 'The farmer steering a small motor boat across a lake', 'Boat', quarter)}
       {shot(r, 'hat-fox', 'The farmer in an orange cat hat', 'Cat hat', quarter)}
       {shot(r, 'hat-frog', 'The farmer in a green frog hat', 'Frog hat', quarter)}
       {shot(r, 'hat-mouse', 'The farmer in a grey mouse hat', 'Mouse hat', quarter)}
@@ -277,7 +277,7 @@ def farmion(r):
 </section>
 
 <section class="f-more edge" id="more" aria-labelledby="more-title">
-  <div class="f-more-art">{img(r, 'assets/farmion/farm.webp', 'The farm from above, with rows of crops around a stone well', sizes='(max-width: 899px) 100vw, 50vw')}</div>
+  <div class="f-more-art">{img(r, 'assets/farmion/restaurant.webp', 'The farmer serving two guests at a table in the restaurant', sizes='(max-width: 899px) 100vw, 50vw')}</div>
   <div class="f-more-text"><h2 class="pop" id="more-title">Run your farm</h2>
     <dl>{''.join(f'<div><dt>{t}</dt><dd>{b}</dd></div>' for t, b in more)}</dl></div>
 </section>

@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/home"
 F, W = "assets/farmion/{}.webp".format, "assets/widdershins/game/{}.webp".format
 WALL = [
-    [F("rainbow"), W("beasts"), F("tomatoes"), W("station"), F("snow"), W("swarm")],
-    [W("city"), F("village"), W("winch"), F("harvest"), W("outbreak"), F("rain")],
-    [F("wave"), W("town"), F("watering"), W("heart"), F("farm"), W("storm")],
-    [W("legion"), F("snow"), W("clip-snow"), F("rainbow"), W("beasts"), F("tomatoes")],
-    [F("village"), W("riders"), F("rain"), W("city"), F("harvest"), W("station")],
-    [W("swarm"), F("farm"), W("town"), F("wave"), W("winch"), F("watering")],
-    [F("rainbow"), W("storm"), F("village"), W("heart"), F("tomatoes"), W("city")],
+    [F("tulip-canal"), W("beasts"), F("harvest"), W("station"), F("first-snow"), W("swarm")],
+    [W("city"), F("village"), W("winch"), F("autumn"), W("outbreak"), F("rain")],
+    [F("tractor"), W("town"), F("waterfall-ponds"), W("heart"), F("orchard-terraces"), W("storm")],
+    [W("legion"), F("first-snow"), W("clip-snow"), F("by-the-lanterns"), W("beasts"), F("harvest")],
+    [F("corn-maze-night"), W("riders"), F("rain"), W("city"), F("flight"), W("station")],
+    [W("swarm"), F("orchard-terraces"), W("town"), F("farmer"), W("winch"), F("village")],
+    [F("tulip-canal"), W("storm"), F("tractor"), W("heart"), F("harvester"), W("city")],
 ]
 
 

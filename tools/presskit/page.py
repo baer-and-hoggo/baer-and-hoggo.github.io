@@ -68,7 +68,8 @@ def page_html(C):
     shots = ''
     for s in C['gallery']:
         src = f'assets/screenshots/farmion-{s["name"]}.jpg'
-        small = f'../assets/farmion/{s["name"]}.webp'
+        big = s['name'] in ('tulip-canal', 'first-snow', 'orchard-terraces')
+        small = f'../assets/farmion/{s["name"]}{"" if big else "-s"}.webp'
         title = E(s['title'])
         shots += (f'<li class="is-{s["name"]}"><button type="button" class="shot" data-full="{src}" data-words="{title}" aria-label="Enlarge: {title}">'
                   f'{picture(small, E(s["caption"]), LAZY)}<span>{title}</span></button>'
@@ -123,7 +124,7 @@ def page_html(C):
       <p class="lead">Screenshots, logos, texts and facts about Farmion. Please credit Baer &amp; Hoggo OÜ.</p>
       <div class="btns"><a class="btn btn-main" href="downloads/Farmion-Press-Assets.zip" download>{icon('download')}Download everything</a><a class="btn btn-line" href="mailto:{C['contact']}">{icon('mail')}Email us</a></div>
     </div>
-    <div class="pk-fan" aria-hidden="true">{picture('../assets/farmion/rainbow.webp', '')}{picture('../assets/farmion/village.webp', '')}{picture('../assets/farmion/wave.webp', '')}</div>
+    <div class="pk-fan" aria-hidden="true">{picture('../assets/farmion/tulip-canal.webp', '')}{picture('../assets/farmion/village.webp', '')}{picture('../assets/farmion/farmer.webp', '')}</div>
   </div>
   <div class="grass" aria-hidden="true"></div>
 </section>

@@ -34,12 +34,13 @@
 .is-page { background: #c4325c; padding: 7% 7% 0; }
 .is-page img { height: auto; width: 62%; align-self: start; border-radius: 8px; box-shadow: 0 6px 20px rgb(0 0 0 / .35); }
 
-/* screenshots, filling a grid of four by three */
+/* screenshots, filling five rows of four */
 .pk-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .pk-shots li { position: relative; aspect-ratio: 16 / 9; }
 .pk-shots .shot { height: 100%; }
-.pk-shots .is-wave { grid-area: span 2 / span 2; aspect-ratio: auto; }
-.pk-shots .is-tomatoes { grid-column: span 2; aspect-ratio: auto; }
+.pk-shots .is-tulip-canal { grid-area: span 2 / span 2; aspect-ratio: auto; }
+.pk-shots .is-first-snow, .pk-shots .is-orchard-terraces { grid-column: span 2; aspect-ratio: auto; }
+.pk-shots .is-first-snow .shot, .pk-shots .is-orchard-terraces .shot { position: absolute; inset: 0; }
 .pk-get { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; color: #2c7717; box-shadow: 0 4px 0 rgb(0 0 0 / .25); opacity: 0; transition: opacity .16s, background-color .16s; }
 .pk-shots li:hover .pk-get, .pk-get:focus-visible { opacity: 1; }
 .pk-get:hover { background: #ffcb2e; color: #3b2100; }
@@ -81,7 +82,7 @@
   .pk-hero .wrap, .pk-about, .pk-features, .pk-contact { grid-template-columns: minmax(0, 1fr); }
   .pk-hero .wrap { gap: 40px; }
   .pk-shots { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .pk-shots .is-wave, .pk-shots .is-tomatoes { grid-area: auto / span 2; aspect-ratio: 16 / 9; }
+  .pk-shots .is-tulip-canal, .pk-shots .is-first-snow, .pk-shots .is-orchard-terraces { grid-area: auto / span 2; aspect-ratio: 16 / 9; }
   .pk-shots .shot span { left: 6px; bottom: 6px; padding: 3px 8px 2px; font-size: .84rem; white-space: nowrap; }
   .pk-get { right: 9px; top: 9px; width: 44px; height: 44px; }
   .pk-tiles { gap: 14px; }

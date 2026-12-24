@@ -73,8 +73,8 @@ img { display: block; }
 .green { background: #2c7717; color: #fff; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 10mm; }
 .features h3 { color: #ffd84f; }
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 6mm; }
-.shots img { width: 100%; height: 47mm; object-fit: cover; border: 1.2mm solid #fff; border-radius: 4mm; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 5mm; }
+.shots img { width: 100%; height: 31mm; object-fit: cover; border: 1.2mm solid #fff; border-radius: 4mm; }
 .shots figcaption { font-weight: 800; margin-top: 1.5mm; }
 .rose { background: #c4325c; color: #fff; }
 .studio { background: #150e1e; color: #fbf1e1; }

@@ -85,14 +85,21 @@
     ]
   ],
   "gallery": [
-    {"name": "wave", "title": "A wave from the farmer", "caption": "The farmer waving from under a rose arch."},
-    {"name": "village", "title": "New village buildings", "caption": "Village buildings on a green field, among them a town house, cottages and a flower shop."},
-    {"name": "rainbow", "title": "After a shower", "caption": "A rainbow over the farm after a shower."},
-    {"name": "tomatoes", "title": "Picking tomatoes", "caption": "The farmer cutting a tall tomato plant, which bursts into blocks."},
-    {"name": "harvest", "title": "Harvesting wheat", "caption": "A sickle sweeping through ripe wheat."},
-    {"name": "watering", "title": "Watering crops", "caption": "Water spraying over rows of young wheat."},
-    {"name": "rain", "title": "Rain on the farm road", "caption": "Rain falling on a stone road beside a pumpkin field."},
-    {"name": "snow", "title": "Snow over the barn", "caption": "Snow falling around a red barn and a silo."}
+    {"name": "tulip-canal", "title": "Tulips along the canal", "caption": "Tulip fields along a canal, with a windmill and snowy mountains behind."},
+    {"name": "waterfall-ponds", "title": "Waterfall ponds", "caption": "Waterfalls running down green terraces from pond to pond."},
+    {"name": "wheat-pair", "title": "Harvesting together", "caption": "Two players cutting a wheat field with wide harvesters."},
+    {"name": "pumpkin-house", "title": "Greenhouse pumpkins", "caption": "The farmer between rows of ripe pumpkins in a greenhouse."},
+    {"name": "fishing-below-the-falls", "title": "Fishing", "caption": "The farmer catching a carp below a waterfall."},
+    {"name": "first-snow", "title": "First snow", "caption": "Snow falling on a red barn, a greenhouse and a pond."},
+    {"name": "turn-the-soil", "title": "Ploughing", "caption": "A red tractor pulling a long plough through golden grass."},
+    {"name": "grocery-sale", "title": "Grocery store", "caption": "Weighing vegetables at the grocery store checkout."},
+    {"name": "florist", "title": "Flower shop", "caption": "Arranging a bouquet in the flower shop."},
+    {"name": "farmer-style", "title": "Dressing the farmer", "caption": "Choosing a hat in the wardrobe."},
+    {"name": "orchard-terraces", "title": "Orchards", "caption": "Farmers walking between rows of blossoming and fruiting trees."},
+    {"name": "by-the-lanterns", "title": "By the lanterns", "caption": "Two friends sitting on a jetty at night between stone lanterns."},
+    {"name": "corn-maze-night", "title": "Corn maze at night", "caption": "A lit corn maze with barns and pumpkins at night."},
+    {"name": "run-the-bridge", "title": "Waterfall bridge", "caption": "The farmer on a wooden bridge beside a waterfall."},
+    {"name": "teapot-by-the-daisies", "title": "Decorating", "caption": "Placing a teapot planter in a flower garden."}
   ],
   "screenshots": [
     {

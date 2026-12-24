@@ -13,7 +13,7 @@ Do not use em dashes in promotional or press kit copy, including page titles and
 - `../../css/site.css` and `../../js/site.js`: the look, menu and picture viewer shared by every page.
 - `../../press/assets/ui-icons.svg`: shared navigation/social icons and Netherlands/Estonia flags. Icon buttons have accessible names and hover/focus labels.
 - `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `widdershins/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press page after changing them there.
-- `../art/farmion.py` and `../art/gameplay.py`: export the pictures and clips from the two game projects.
+- `../art/farmion.py` and `../art/gameplay.py`: export the pictures and clips from the two game projects. Farmion's sources (trailer frames, Steam screenshots) are not in git, so the script keeps its own copies in `../art/farmion/` and here in `press/assets/screenshots/`, and works from those on a computer without them.
 
 After editing the site's CSS or JS, exporting pictures or rebuilding any page, run `python tools/stamp_assets.py` last, so browsers fetch the new files.
 
