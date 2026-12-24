@@ -42,7 +42,7 @@ def header(r, here):
     return f'''<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <div class="wrap top-row">
-    <a class="top-logo" href="{r or './'}"><img src="{r}assets/brand/logo-white.webp" alt="Baer &amp; Hoggo Games, home" width="{LOGO[0]}" height="{LOGO[1]}"></a>
+    <a class="top-logo" href="{r or './'}"><img src="{r}assets/brand/head-white.webp" alt="Baer &amp; Hoggo Games, home" width="{HEAD[0]}" height="{HEAD[1]}"></a>
     <button type="button" class="top-menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
     <nav class="top-nav" id="menu" aria-label="Main">
       <div class="top-games"><button type="button" aria-expanded="false" aria-controls="games-list">Games</button><ul id="games-list">{games}</ul></div>
@@ -131,6 +131,7 @@ def moved(old, new, name):
 ''', encoding='utf-8', newline='\n')
 
 LOGO = Image.open(ROOT / 'assets/brand/logo-white.webp').size
+HEAD = Image.open(ROOT / 'assets/brand/head-white.webp').size
 font = lambda r, *n: ''.join(f'  <link rel="preload" href="{r}assets/fonts/{f}.woff" as="font" type="font/woff" crossorigin>\n' for f in n)
 
 LINEUP = 'The farmer with an alpaca, a cow, a sheep, a reindeer, a goat and a row of small animals'
@@ -148,7 +149,7 @@ def home(r):
     <div class="wrap">
       <img class="wall-logo" src="assets/brand/logo-white.webp" alt="Baer &amp; Hoggo Games" width="{LOGO[0]}" height="{LOGO[1]}" fetchpriority="high">
       <h1>We make games.</h1>
-      <p>Baer &amp; Hoggo is an independent European game studio.</p>
+      <p>A small cabal of independent developers, helping each other make games.</p>
       <div class="btns"><a class="btn btn-main" href="#games">Our games</a><a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
     </div>
 </section>
@@ -184,7 +185,7 @@ def home(r):
 <section class="studio" id="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <h2 class="title" id="studio-title">The studio</h2>
-    <p class="lead">Baer &amp; Hoggo is an independent European game studio. Questions or ideas? Send us an email.</p>
+    <p class="lead">Baer &amp; Hoggo is a small cabal of independent developers in Europe. Each of us leads our own game to the end, and the rest of the cabal helps build it. Questions or ideas? Send us an email.</p>
     <div class="btns"><a class="btn btn-line" href="mailto:baerandhoggo@gmail.com">{icon(r, 'mail')}Email us</a><a class="btn btn-line" href="press/">Press kit</a></div>
   </div>
 </section>
