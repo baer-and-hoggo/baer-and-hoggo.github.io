@@ -24,9 +24,9 @@
 .pk-tile img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .pk-tiles strong { font: 800 1.5rem/1.2 Baloo, sans-serif; }
 .pk-tiles small { font-size: 1rem; color: #43566a; }
-.pk-tiles .icon { position: absolute; right: 16px; bottom: 20px; width: 28px; height: 28px; color: #2c7717; }
-.is-sky { background: linear-gradient(#2f9bea, #9bdcff 68%, #50a624 68%); }
-.is-grass { background: #2c7717; }
+.pk-tiles .icon { position: absolute; right: 16px; bottom: 20px; width: 28px; height: 28px; color: #456f2b; }
+.is-sky { background: linear-gradient(#5f9fc4, #c3dfe6 68%, #668b3c 68%); }
+.is-grass { background: #456f2b; }
 .is-paper { background: #e9eef3; }
 .is-plum { background: #2a1d3c; }
 .is-photo { padding: 0; }
@@ -41,7 +41,7 @@
 .pk-shots .is-tulip-canal { grid-area: span 2 / span 2; aspect-ratio: auto; }
 .pk-shots .is-first-snow, .pk-shots .is-orchard-terraces { grid-column: span 2; aspect-ratio: auto; }
 .pk-shots .is-first-snow .shot, .pk-shots .is-orchard-terraces .shot { position: absolute; inset: 0; }
-.pk-get { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; color: #2c7717; box-shadow: 0 4px 0 rgb(0 0 0 / .25); opacity: 0; transition: opacity .16s, background-color .16s; }
+.pk-get { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; color: #456f2b; box-shadow: 0 4px 0 rgb(0 0 0 / .25); opacity: 0; transition: opacity .16s, background-color .16s; }
 .pk-shots li:hover .pk-get, .pk-get:focus-visible { opacity: 1; }
 .pk-get:hover { background: #ffcb2e; color: #3b2100; }
 @media (hover: none) { .pk-get { opacity: 1; } }
@@ -53,7 +53,7 @@
 .pk-head h3 { font: 800 1.7rem/1.2 Baloo, sans-serif; }
 .pk-copy { flex: none; min-height: 42px; padding: 0 18px; border-radius: 11px; background: #dff0d5; color: #1d4a0e; font-weight: 800; font-size: 1rem; }
 .pk-copy:hover { background: #cbe6bc; }
-.pk-copy.copied { background: #2c7717; color: #fff; }
+.pk-copy.copied { background: #456f2b; color: #fff; }
 .pk-facts { padding: 26px 30px 18px; border-radius: 22px; background: #eaf5fd; }
 .pk-facts dl div { padding: 11px 0; border-top: 2px solid #cfe4f4; }
 .pk-facts dt { font-size: 1rem; color: var(--muted); }
@@ -63,13 +63,13 @@
 .pk-big { font-size: clamp(1.2rem, 1.6vw, 1.42rem); line-height: 1.5; font-weight: 700; }
 .pk-line { margin: clamp(44px, 5vw, 72px) 0 24px; }
 .pk-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(36px, 5vw, 84px); }
-.pk-features h3 { font: 800 1.32rem/1.25 Baloo, sans-serif; color: #2c7717; }
+.pk-features h3 { font: 800 1.32rem/1.25 Baloo, sans-serif; color: #456f2b; }
 .pk-features p { color: var(--muted); }
 
 /* contact, in the studio's own colours */
 .pk-studio { --edge: #150e1e; --ink-2: #251a37; --text: #fbf1e1; --muted: #c4b8cc; --accent: #ff9d42; --display: Rakkas, Georgia, serif; background: #150e1e; color: var(--text); padding-bottom: clamp(64px, 6vw, 96px); }
 .pk-studio .title { font-weight: 400; }
-.pk-contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 84px); align-items: center; margin-bottom: 48px; }
+.pk-contact { margin-bottom: 48px; }
 .pk-contact p { color: var(--muted); }
 .pk-mail { display: inline-block; margin: 16px 0 14px; font: 400 clamp(1.5rem, 2.9vw, 2.6rem)/1.2 Rakkas, serif; color: #ff9d42; text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
 .pk-studio .icon { width: 26px; height: 26px; }
@@ -79,7 +79,7 @@
 
 @media (max-width: 1080px) { .pk-tiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 899px) {
-  .pk-hero .wrap, .pk-about, .pk-features, .pk-contact { grid-template-columns: minmax(0, 1fr); }
+  .pk-hero .wrap, .pk-about, .pk-features { grid-template-columns: minmax(0, 1fr); }
   .pk-hero .wrap { gap: 40px; }
   .pk-shots { grid-template-columns: 1fr 1fr; gap: 14px; }
   .pk-shots .is-tulip-canal, .pk-shots .is-first-snow, .pk-shots .is-orchard-terraces { grid-area: auto / span 2; aspect-ratio: 16 / 9; }

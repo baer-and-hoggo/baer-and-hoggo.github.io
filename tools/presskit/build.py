@@ -52,7 +52,7 @@ p + p { margin-top: 3mm; }
 a { color: inherit; font-weight: 800; }
 img { display: block; }
 .foot { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8.5pt; font-weight: 700; opacity: .8; }
-.cover { padding: 0; background: #1273c4; color: #fff; text-align: center; }
+.cover { padding: 0; background: #3d7ba9; color: #fff; text-align: center; }
 .cover .logo { width: 128mm; margin: 24mm auto 0; }
 .cover h1 { font-size: 35pt; margin-top: 7mm; }
 .cover .line { font-weight: 700; font-size: 13pt; margin: 3mm 30mm 0; }
@@ -70,7 +70,7 @@ img { display: block; }
 .facts dd { font-weight: 800; font-size: 10pt; line-height: 1.35; }
 .short { font-size: 12.4pt; font-weight: 700; margin-bottom: 7mm; }
 .wide { width: 100%; height: 66mm; object-fit: cover; border-radius: 5mm; margin-top: 9mm; }
-.green { background: #2c7717; color: #fff; }
+.green { background: #456f2b; color: #fff; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 10mm; }
 .features h3 { color: #ffd84f; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 5mm; }
@@ -82,8 +82,6 @@ img { display: block; }
 .logos div { height: 38mm; padding: 4mm; border-radius: 4mm; }
 .logos img { width: 100%; height: 100%; object-fit: contain; }
 .logos figcaption { font-weight: 800; font-size: 9.5pt; margin-top: 2mm; }
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 6mm 0 14mm; }
-.team div { padding: 5mm 6mm; border-radius: 4mm; background: #251a37; }
 .mail { display: block; font: 800 21pt/1.2 Baloo; color: #ff9d42; margin-bottom: 9mm; }
 .links { display: grid; grid-template-columns: 96mm 1fr; gap: 2.5mm 4mm; font-size: 10pt; }
 .links div { display: flex; }
@@ -100,8 +98,7 @@ def pdf_html():
     features = ''.join(f'<div><h3>{E(t)}</h3><p>{E(b)}</p></div>' for t, b in C['features'])
     shots = ''.join(f'<figure>{img(p.relative_to(ROOT).as_posix())}<figcaption>{E(s["title"])}</figcaption></figure>' for p, s in zip(SHOTS, C['gallery']))
     logos = ''.join(f'<figure><div style="background:{c}">{img("assets/brand/" + f)}</div><figcaption>{t}</figcaption></figure>' for f, t, c in [
-        ('farmion-logo.png', 'Farmion logo', '#2c7717'), ('chicken.png', 'Farmion chicken', '#2f9bea'), ('studio-logo.png', 'Studio logo', '#fff'), ('studio-mascot.png', 'Studio mascots', '#3a2a52')])
-    team = ''.join(f'<div><h3>{E(p["name"])}</h3><p>{E(p["role"])}, {E(p["country"])}</p>' + (f'<a href="{E(p["linkedin"])}">LinkedIn</a>' if 'linkedin' in p else '') + '</div>' for p in C['team'])
+        ('farmion-logo.png', 'Farmion logo', '#456f2b'), ('chicken.png', 'Farmion chicken', '#5f9fc4'), ('studio-logo.png', 'Studio logo', '#fff'), ('studio-mascot.png', 'Studio mascots', '#3a2a52')])
     short = lambda u: E(u.replace('https://', '').replace('www.', '').rstrip('/'))
     links = ''.join(f'<div><span>{E(n)}</span><a href="{E(u)}">{short(u)}</a></div>' for n, u in
                     [('Website', 'https://baerandhoggo.com/'), ('Discord', C['discord'])] + [(x['name'], x['url']) for x in C['socials']])
@@ -113,7 +110,7 @@ def pdf_html():
 <section><h2>About Farmion</h2><div class="two"><dl class="facts">{rows}</dl><div><p class="short">{E(C['short'])}</p>{''.join(f'<p>{E(p)}</p>' for p in C['long'].split(chr(10) * 2))}</div></div>{img(SHOTS[1].relative_to(ROOT).as_posix(), 'wide')}{foot(2)}</section>
 <section class="green"><h2>Features</h2><div class="features">{features}</div>{foot(3)}</section>
 <section class="rose"><h2>Screenshots</h2><div class="shots">{shots}</div>{foot(4)}</section>
-<section class="studio"><h2>Logos</h2><div class="logos">{logos}</div><h2>The studio</h2><p>{E(C['studio_copy'])}</p><div class="team">{team}</div><h2>Press contact</h2><a class="mail" href="mailto:{C['contact']}">{C['contact']}</a><div class="links"><div><span>Steam</span><a href="{E(STEAM)}">{short(STEAM)}</a></div>{links}</div>{foot(5)}</section>
+<section class="studio"><h2>Logos</h2><div class="logos">{logos}</div><h2>The studio</h2><p>{E(C['studio_copy'])}</p><h2>Press contact</h2><a class="mail" href="mailto:{C['contact']}">{C['contact']}</a><div class="links"><div><span>Steam</span><a href="{E(STEAM)}">{short(STEAM)}</a></div>{links}</div>{foot(5)}</section>
 </body></html>"""
 
 
@@ -153,10 +150,7 @@ def text_copy():
     lines += [f'{k}: {v}' for k,v in C['facts']]
     lines += ['', 'SHORT DESCRIPTION', C['short'], '', 'FULL DESCRIPTION', C['long'], '', 'IN THE GAME', ', '.join(C['in_game']), '', 'FEATURES']
     lines += [f'{title}\n{body}\n' for title,body in C['features']]
-    lines += ['', 'ABOUT THE STUDIO', C['studio_copy'], '', 'TEAM']
-    for person in C['team']:
-        lines += [f"{person['name']} - {person['role']} - {person['country']}"]
-        if 'linkedin' in person: lines += [person['linkedin']]
+    lines += ['', 'ABOUT THE STUDIO', C['studio_copy']]
     lines += ['','PRESS CONTACT',C['contact'],'','OFFICIAL LINKS',STEAM,C['website'],C['discord'],*[x['name']+': '+x['url'] for x in C['socials']],'','DEVELOPMENT STATUS','Farmion is in development and planned to release on Steam in Q1 2027. Features and visuals may change. Community creation tools are planned; Steam Workshop support is not confirmed.','', 'IMAGE CREDIT','Farmion / Baer & Hoggo OÜ.']
     return '\n'.join(lines)+'\n'
 

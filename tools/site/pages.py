@@ -142,21 +142,21 @@ VIEWER = '''<dialog id="viewer" aria-label="Picture viewer">
 </dialog>'''
 
 def home(r):
-    flag = lambda n, c: f'<svg class="flag" role="img" aria-label="{c}" viewBox="0 0 16 11"><use href="press/assets/ui-icons.svg#{n}"></use></svg>'
     return f'''<section class="hero hero-wall">
     <div class="art"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/home/wall-tall.webp"><img src="assets/home/wall.webp" alt="" width="2240" height="1260" fetchpriority="high"></picture></div>
     <div class="shade"></div>
     <div class="wrap">
       <img class="wall-logo" src="assets/brand/logo-white.webp" alt="Baer &amp; Hoggo Games" width="{LOGO[0]}" height="{LOGO[1]}" fetchpriority="high">
       <h1>We make games.</h1>
-      <p>Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia.</p>
+      <p>Baer &amp; Hoggo is an independent European game studio.</p>
       <div class="btns"><a class="btn btn-main" href="#games">Our games</a><a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
     </div>
 </section>
 
 <div id="games">
-<section class="band band-farmion farmion edge" id="farmion" aria-label="Farmion">
-  {sky()}
+<section class="band band-farmion farmion" id="farmion" aria-label="Farmion">
+  <div class="art">{img(r, 'assets/farmion/fields.webp', '', sizes='(max-width: 899px) 220vw, 100vw')}</div>
+  <div class="shade"></div>
   <div class="wrap band-row">
     <div class="band-text">
       <h2>{img(r, 'assets/farmion/logo.webp', 'Farmion', 'logo-farmion')}</h2>
@@ -166,7 +166,6 @@ def home(r):
     </div>
     <div class="lineup">{img(r, 'assets/farmion/lineup.webp', LINEUP, sizes='(max-width: 899px) 100vw, 60vw')}</div>
   </div>
-  <div class="grass" aria-hidden="true"></div>
 </section>
 
 <section class="band band-eternal-tide eternal-tide" id="eternal-tide" aria-label="Eternal Tide">
@@ -183,16 +182,10 @@ def home(r):
 </div>
 
 <section class="studio" id="studio" aria-labelledby="studio-title">
-  <div class="wrap studio-row">
-    <div class="copy">
-      <h2 class="title" id="studio-title">The studio</h2>
-      <p class="lead">Baer &amp; Hoggo is a small independent studio in the European Union, run by Jesse and Kristo. Questions or ideas? Send us an email.</p>
-      <div class="btns"><a class="btn btn-line" href="mailto:baerandhoggo@gmail.com">{icon(r, 'mail')}Email us</a><a class="btn btn-line" href="press/">Press kit</a></div>
-    </div>
-    <div class="people">
-      <div class="person">{flag('nl', 'Netherlands')}<div><h3>Jesse van Vliet</h3><p>Game developer</p></div><a href="https://www.linkedin.com/in/jesse-j-van-vliet/" {OUT}>LinkedIn</a></div>
-      <div class="person">{flag('ee', 'Estonia')}<div><h3>Kristo Hõrrak</h3><p>Game developer</p></div></div>
-    </div>
+  <div class="wrap">
+    <h2 class="title" id="studio-title">The studio</h2>
+    <p class="lead">Baer &amp; Hoggo is an independent European game studio. Questions or ideas? Send us an email.</p>
+    <div class="btns"><a class="btn btn-line" href="mailto:baerandhoggo@gmail.com">{icon(r, 'mail')}Email us</a><a class="btn btn-line" href="press/">Press kit</a></div>
   </div>
 </section>
 
@@ -383,8 +376,8 @@ def eternal_tide(r):
 {VIEWER}'''
 
 if __name__ == '__main__':
-    page('', 'home', 'Baer &amp; Hoggo | Independent game studio', 'Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Eternal Tide.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
-    page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#1c5a12', 'farmion', font('../', 'Baloo2', 'Nunito'))
+    page('', 'home', 'Baer &amp; Hoggo | Independent European game studio', 'Baer &amp; Hoggo is an independent European game studio, working on Farmion and Eternal Tide.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
+    page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#385b23', 'farmion', font('../', 'Baloo2', 'Nunito'))
     page('eternal-tide/', 'eternal-tide', 'Eternal Tide | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Eternal Tide is a strategy game in development at Baer &amp; Hoggo.', eternal_tide, 'eternal-tide', '#0e0f22', 'eternal-tide', font('../', 'Cinzel', 'Nunito'))
     moved('widdershins/', 'eternal-tide/', 'Eternal Tide')  # its name until 23 December 2026
     # The privacy page is written by hand; only its menu and footer come from here.

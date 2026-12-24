@@ -11,7 +11,7 @@ Do not use em dashes in promotional or press kit copy, including page titles and
 - `build.py`: builds the text copy, the manifest, the five-page PDF, the three ZIPs and then the press page, whose download sizes come from those files.
 - `../../press/styles.css` and `../../press/app.js`: press page presentation and interactions.
 - `../../css/site.css` and `../../js/site.js`: the look, menu and picture viewer shared by every page.
-- `../../press/assets/ui-icons.svg`: shared navigation/social icons and Netherlands/Estonia flags. Icon buttons have accessible names and hover/focus labels.
+- `../../press/assets/ui-icons.svg`: shared navigation/social icons. Icon buttons have accessible names and hover/focus labels.
 - `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `eternal-tide/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press page after changing them there.
 - `../art/farmion.py` and `../art/gameplay.py`: export the pictures and clips from the two game projects. Farmion's sources (trailer frames, Steam screenshots) are not in git, so the script keeps its own copies in `../art/farmion/` and here in `press/assets/screenshots/`, and works from those on a computer without them.
 
@@ -27,18 +27,18 @@ The release window also appears in `index.html` and `farmion/index.html`; keep b
 
 Game facts and screenshots were checked on September 24, 2026 against the [Steam page](https://store.steampowered.com/app/2426390/Farmion/) and [studio site](https://baerandhoggo.com/#farmion). `steam-source.json` preserves the Steam metadata used to build the image source manifest. All 21 original screenshot files are 1920 pixels wide; heights vary and original aspect ratios are preserved in downloads. The logo and mascot PNGs are unchanged originals from the studio website.
 
-Jesse confirmed `baerandhoggo@gmail.com` as the press email. The price reads TBD on every page and download until it is announced. The Steam release window remains planned Q1 2027.
+The studio confirmed `baerandhoggo@gmail.com` as the press email. The price reads TBD on every page and download until it is announced. The Steam release window remains planned Q1 2027.
 
-Jesse clarified progression: farm progress belongs to each save. Character progress belongs to each player and includes cosmetics and small gameplay unlocks, such as harvesting larger areas.
+Progression: farm progress belongs to each save. Character progress belongs to each player and includes cosmetics and small gameplay unlocks, such as harvesting larger areas.
 
-Jesse supplied the European Union studio bio and the developer profiles for Jesse van Vliet (Netherlands, with LinkedIn) and Kristo Hõrrak (Estonia). Those details live in `content.json` and populate the press page, PDF, and text download.
+The site, the press page, the PDF and the text copy name no people: Baer & Hoggo is an independent European game studio. The words are in `content.json` (`studio_copy`) and `../site/pages.py`.
 
 The information structure follows [presskit()](https://dopresskit.com/): clear facts, reusable descriptions, separate screenshot/logo archives, and direct contact. This is an independent static implementation, not an installation of its PHP software.
 
 ## Publishing
 
-Only the `public` branch goes live: the Pages workflow deploys pushes to it. Pushes to `main` publish nothing. Once the changes on `main` are reviewed and Jesse has approved them, publish with `git push origin main:public`.
+Only the `public` branch goes live: the Pages workflow deploys pushes to it. Pushes to `main` publish nothing. Once the changes on `main` are reviewed and approved, publish with `git push origin main:public`.
 
 The intended press URL is `https://baerandhoggo.com/press/`.
 
-The October 8, 2026 feature refresh was approved by Jesse after review against the game devlogs, commits and village/Cheesery task records. It adds village progression, resident families, visitor transport and Cheesery to the press copy. Feature cards continue onto another PDF page when needed.
+The October 8, 2026 feature refresh was approved after review against the game devlogs, commits and village/Cheesery task records. It adds village progression, resident families, visitor transport and Cheesery to the press copy. Feature cards continue onto another PDF page when needed.
