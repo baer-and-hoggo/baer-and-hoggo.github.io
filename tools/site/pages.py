@@ -149,7 +149,7 @@ def home(r):
     <div class="wrap">
       <img class="wall-logo" src="assets/brand/logo-white.webp" alt="Baer &amp; Hoggo Games" width="{LOGO[0]}" height="{LOGO[1]}" fetchpriority="high">
       <h1>We make games.</h1>
-      <p>A small cabal of independent developers, helping each other make games.</p>
+      <p>Independent developers, helping each other make games.</p>
       <div class="btns"><a class="btn btn-main" href="#games">Our games</a><a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
     </div>
 </section>
@@ -185,7 +185,7 @@ def home(r):
 <section class="studio" id="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <h2 class="title" id="studio-title">The studio</h2>
-    <p class="lead">Baer &amp; Hoggo is a small cabal of independent developers in Europe. Each of us leads our own game to the end, and the rest of the cabal helps build it. Questions or ideas? Send us an email.</p>
+    <p class="lead">Baer &amp; Hoggo is a few independent developers in Europe. Each of us leads our own game from the first idea to release, and the others help out along the way. Questions or ideas? Send us an email.</p>
     <div class="btns"><a class="btn btn-line" href="mailto:baerandhoggo@gmail.com">{icon(r, 'mail')}Email us</a><a class="btn btn-line" href="press/">Press kit</a></div>
   </div>
 </section>
