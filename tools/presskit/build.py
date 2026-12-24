@@ -1,4 +1,4 @@
-"""Build the press page and its downloads: PDF, texts, three ZIPs and the source manifest.
+"""Build the press pages and their downloads: Farmion's PDF, texts, three ZIPs and source manifest, and the studio's logos.
 
 Run `python tools/presskit/build.py` with Pillow installed. The PDF is an HTML page printed by Edge or Chrome,
 so one of them must be on the machine. Pictures and logos go into the ZIPs unchanged.
@@ -16,7 +16,7 @@ import zipfile
 
 from PIL import Image
 
-from page import page_html
+from page import write_pages
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[1] / 'press'
@@ -171,6 +171,15 @@ def package():
             z.writestr(f'{name}/README.txt', readme)
 
 
+def studio_logos():
+    """The studio's own logos, for the press page that belongs to no single game."""
+    S = json.loads((SOURCE / 'studio.json').read_text(encoding='utf-8'))
+    with zipfile.ZipFile(DOWNLOADS / 'Baer-Hoggo-Logos.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+        for x in S['logos']:
+            z.write(ROOT / 'assets/brand' / x['file'], f'Baer-Hoggo-Logos/{x["file"]}')
+        z.writestr('Baer-Hoggo-Logos/README.txt', f'Transparent PNG artwork. Please keep the proportions and colors.\nCredit: {S["studio"]}.\nContact: {S["contact"]}\n')
+
+
 def manifest():
     captions = {f'farmion-{s["name"]}.jpg': s['caption'] for s in C['gallery']}
     assets = []
@@ -191,5 +200,6 @@ if __name__ == '__main__':
     manifest()
     make_pdf()
     package()
-    (ROOT / 'index.html').write_text(page_html(C), encoding='utf-8')
-    print('Built the press page, a five-page PDF, the texts, the manifest and three ZIPs.')
+    studio_logos()
+    write_pages()
+    print('Built the two press pages, a five-page PDF, the texts, the manifest and four ZIPs.')

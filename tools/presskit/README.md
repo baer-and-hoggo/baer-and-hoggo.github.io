@@ -1,18 +1,19 @@
-# Farmion press kit
+# Press pages
 
-The public kit lives in `press/`. It is a static page with no build step required by GitHub Pages. It uses the site's shared header, footer and styles, so it looks like every other page.
+`press/` is the studio's own press page and belongs to no single game: studio logos, facts, contact, and a card for each game that has a press kit. Farmion is the only one so far; its kit is `press/farmion/`. They are static pages with no build step required by GitHub Pages. They use the site's shared header, footer and styles, so they look like every other page.
 
 ## Editing
 
 Do not use em dashes in promotional or press kit copy, including page titles and PDF metadata.
 
-- `content.json`: facts, descriptions, contact email. `gallery` lists the pictures on the press page, in the PDF and in the ZIPs (exported by `../art/farmion.py`); `screenshots` describes the older Steam pictures, which nothing uses now. The price is the `Price` fact row and stays TBD until it is announced.
-- `page.py`: the press page template. `python tools/presskit/page.py` rebuilds `press/index.html` with only Pillow installed.
-- `build.py`: builds the text copy, the manifest, the five-page PDF, the three ZIPs and then the press page, whose download sizes come from those files.
+- `studio.json`: everything on the studio's press page. To give another game a kit, add a page for it in `page.py` and an entry to `kits`.
+- `content.json`: Farmion's facts, descriptions, contact email. `gallery` lists the pictures on the press page, in the PDF and in the ZIPs (exported by `../art/farmion.py`); `screenshots` describes the older Steam pictures, which nothing uses now. The price is the `Price` fact row and stays TBD until it is announced.
+- `page.py`: the templates of both pages. `python tools/presskit/page.py` rebuilds `press/index.html` and `press/farmion/index.html` with only Pillow installed.
+- `build.py`: builds the text copy, the manifest, the five-page PDF, Farmion's three ZIPs, the studio logos ZIP and then both pages, whose download sizes come from those files.
 - `../../press/styles.css` and `../../press/app.js`: press page presentation and interactions.
 - `../../css/site.css` and `../../js/site.js`: the look, menu and picture viewer shared by every page.
 - `../../press/assets/ui-icons.svg`: shared navigation/social icons. Icon buttons have accessible names and hover/focus labels.
-- `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `eternal-tide/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press page after changing them there.
+- `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `eternal-tide/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press pages after changing them there.
 - `../art/farmion.py` and `../art/gameplay.py`: export the pictures and clips from the two game projects. Farmion's sources (trailer frames, Steam screenshots) are not in git, so the script keeps its own copies in `../art/farmion/` and here in `press/assets/screenshots/`, and works from those on a computer without them.
 
 After editing the site's CSS or JS, exporting pictures or rebuilding any page, run `python tools/stamp_assets.py` last, so browsers fetch the new files.
@@ -31,7 +32,7 @@ The studio confirmed `baerandhoggo@gmail.com` as the press email. The price read
 
 Progression: farm progress belongs to each save. Character progress belongs to each player and includes cosmetics and small gameplay unlocks, such as harvesting larger areas.
 
-The site, the press page, the PDF and the text copy name no people: Baer & Hoggo is an independent European game studio. The words are in `content.json` (`studio_copy`) and `../site/pages.py`.
+The site, the press page, the PDF and the text copy name no people: Baer & Hoggo is an independent European game studio. The words are in `studio.json`, `content.json` (`studio_copy`) and `../site/pages.py`.
 
 The information structure follows [presskit()](https://dopresskit.com/): clear facts, reusable descriptions, separate screenshot/logo archives, and direct contact. This is an independent static implementation, not an installation of its PHP software.
 
@@ -39,6 +40,6 @@ The information structure follows [presskit()](https://dopresskit.com/): clear f
 
 Only the `public` branch goes live: the Pages workflow deploys pushes to it. Pushes to `main` publish nothing. Once the changes on `main` are reviewed and approved, publish with `git push origin main:public`.
 
-The intended press URL is `https://baerandhoggo.com/press/`.
+The press URLs are `https://baerandhoggo.com/press/` (studio) and `https://baerandhoggo.com/press/farmion/`.
 
 The October 8, 2026 feature refresh was approved after review against the game devlogs, commits and village/Cheesery task records. It adds village progression, resident families, visitor transport and Cheesery to the press copy. Feature cards continue onto another PDF page when needed.

@@ -1,6 +1,8 @@
-"""The press kit web page. Needs only Pillow, so the page can be rebuilt without the PDF toolchain.
+"""The press pages: the studio's own page and one press kit per game. Needs only Pillow, so they can be rebuilt without the PDF tools.
 
-Run `python tools/presskit/page.py` to rebuild press/index.html alone; build.py also calls it.
+Run `python tools/presskit/page.py` to rebuild press/index.html (the studio, from studio.json) and press/farmion/index.html
+(Farmion's kit, from content.json); build.py also calls it. Every path here is written as seen from press/: `deeper` moves a
+kit's paths one folder down.
 """
 from html import escape as E
 from pathlib import Path
@@ -29,6 +31,13 @@ def shell(tag):
     page = (ROOT.parent / 'farmion/index.html').read_text(encoding='utf-8')
     part = re.search(rf'<{tag} class="(?:top|foot)">.*?</{tag}>', page, re.S).group(0)
     return part.replace(' aria-current="page"', '').replace('<a href="../press/">Press</a>', '<a href="../press/" aria-current="page">Press</a>')
+
+
+def deeper(html):
+    """The same page one folder down: every relative address gets one more step up."""
+    up = lambda url: url if re.match(r'(?:[a-z]+:|#|$)', url) else '../' + url
+    html = re.sub(r'\b(href|src|data-full)="([^"]*)"', lambda m: f'{m[1]}="{up(m[2])}"', html)
+    return re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(up(part) for part in m[1].split(', ')) + '"', html)
 
 
 LAZY = ' loading="lazy"'
@@ -95,7 +104,7 @@ def page_html(C):
   <title>Farmion Press Kit | Baer &amp; Hoggo OÜ</title>
   <meta name="description" content="The Farmion press kit: facts, screenshots, logos and contact details from Baer &amp; Hoggo OÜ.">
   <meta name="theme-color" content="#3d7ba9">
-  <link rel="canonical" href="https://baerandhoggo.com/press/">
+  <link rel="canonical" href="https://baerandhoggo.com/press/farmion/">
   <meta property="og:image" content="https://baerandhoggo.com/assets/og/farmion.jpg">
   <link rel="icon" type="image/png" href="../assets/bh-icon.png">
   <link rel="preload" href="../assets/fonts/Baloo2.woff" as="font" type="font/woff" crossorigin>
@@ -115,6 +124,7 @@ def page_html(C):
   <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="pk-hero-text">
+      <a class="pk-up" href="./">Baer &amp; Hoggo press</a>
       <h1>{picture('../assets/farmion/logo.webp', 'Farmion')}<span class="pop">Press kit</span></h1>
       <p class="lead">Screenshots, logos, texts and facts about Farmion. Please credit Baer &amp; Hoggo OÜ.</p>
       <div class="btns"><a class="btn btn-main" href="downloads/Farmion-Press-Assets.zip" download>{icon('download')}Download everything</a><a class="btn btn-line" href="mailto:{C['contact']}">{icon('mail')}Email us</a></div>
@@ -175,7 +185,97 @@ def page_html(C):
 """
 
 
+def studio_html(S):
+    """The studio's page. It belongs to no single game: each game with a press kit is one entry in studio.json's `kits`."""
+    facts = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in S['facts'])
+    facts_text = '\n'.join(f'{k}: {v}' for k, v in S['facts'])
+    kits = ''.join(f"""
+    <article class="pk-kit">
+      {picture(k['picture'], '', LAZY)}
+      <div><h3>{picture(k['logo'], E(k['name']), LAZY)}</h3><p>{E(k['line'])}</p>
+      <div class="btns"><a class="btn btn-main" href="{k['path']}">Open the {E(k['name'])} kit</a><a class="btn btn-line" href="{k['download']}" download>{icon('download')}Download all, {size(k['download'])}</a></div></div>
+    </article>""" for k in S['kits'])
+    logos = ''.join(
+        f'<li><a href="assets/brand/{x["file"]}" download><span class="pk-tile {x["back"]}">{picture("assets/brand/" + x["file"], "", LAZY)}</span><strong>{E(x["title"])}</strong><small>PNG, {size("assets/brand/" + x["file"])}</small>{icon("download")}</a></li>'
+        for x in S['logos'])
+    follow = ''.join(f'<a href="{E(u)}" target="_blank" rel="noopener">{icon(i)}{E(n)}</a>' for i, n, u in S['socials'])
+    title, about = 'Press | Baer &amp; Hoggo', 'Press kits, studio logos, facts and contact details from Baer &amp; Hoggo.'
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{about}">
+  <meta name="theme-color" content="#150e1e">
+  <link rel="canonical" href="https://baerandhoggo.com/press/">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{about}">
+  <meta property="og:url" content="https://baerandhoggo.com/press/">
+  <meta property="og:image" content="https://baerandhoggo.com/assets/og/home.jpg">
+  <link rel="icon" type="image/png" href="../assets/bh-icon.png">
+  <link rel="preload" href="../assets/fonts/Rakkas.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../assets/fonts/Nunito.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="{asset('../css/site.css')}">
+  <link rel="stylesheet" href="{asset('styles.css')}">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="{asset('../js/site.js')}"></script>
+  <script src="{asset('app.js')}" defer></script>
+</head>
+<body class="press">
+<a class="skip" href="#main">Skip to the press page</a>
+{shell('header')}
+
+<main id="main">
+<section class="hero hero-wall pk-open">
+  <div class="art"><picture><source media="(max-aspect-ratio: 1/1)" srcset="../assets/home/wall-tall.webp"><img src="../assets/home/wall.webp" alt="" width="2240" height="1260" fetchpriority="high"></picture></div>
+  <div class="shade"></div>
+  <div class="wrap">
+    <h1>Press</h1>
+    <p>Press kits for our games, and logos and facts about the studio. Please credit Baer &amp; Hoggo OÜ.</p>
+    <div class="btns"><a class="btn btn-main" href="mailto:{S['contact']}">{icon('mail')}Email us</a><a class="btn btn-line" href="downloads/Baer-Hoggo-Logos.zip" download>{icon('download')}Studio logos</a></div>
+  </div>
+</section>
+
+<section class="pk-part pk-dark" id="kits" aria-labelledby="kits-title"><div class="wrap">
+  <div class="pk-top"><h2 class="title" id="kits-title">Game press kits</h2></div>{kits}
+</div></section>
+
+<section class="pk-part pk-dark pk-lift" id="logos" aria-labelledby="logos-title"><div class="wrap">
+  <div class="pk-top"><h2 class="title" id="logos-title">Studio logos</h2><a class="btn btn-line btn-small" href="downloads/Baer-Hoggo-Logos.zip" download>{icon('download')}All studio logos</a></div>
+  <ul class="pk-tiles">{logos}</ul>
+</div></section>
+
+<section class="pk-part pk-dark" id="about" aria-labelledby="about-title"><div class="wrap">
+  <div class="pk-top"><h2 class="title" id="about-title">About the studio</h2></div>
+  <div class="pk-about">
+    <div class="pk-facts"><div class="pk-head"><h3>Facts</h3>{copy(facts_text)}</div><dl>{facts}</dl></div>
+    <div class="pk-texts"><div><div class="pk-head"><h3>In short</h3>{copy(S['short'])}</div><p class="pk-big">{E(S['short'])}</p></div></div>
+  </div>
+</div></section>
+
+<section class="pk-part pk-dark pk-lift" id="contact" aria-labelledby="contact-title"><div class="wrap">
+  <div class="pk-contact">
+    <h2 class="title" id="contact-title">Press contact</h2>
+    <a class="pk-mail" href="mailto:{S['contact']}">{S['contact']}</a>
+  </div>
+  <div class="follow-row">{follow}</div>
+</div></section>
+</main>
+
+{shell('footer')}
+</body>
+</html>
+"""
+
+
+def write_pages():
+    read = lambda name: json.loads((SOURCE / name).read_text(encoding='utf-8'))
+    (ROOT / 'index.html').write_text(studio_html(read('studio.json')), encoding='utf-8')
+    (ROOT / 'farmion').mkdir(exist_ok=True)
+    (ROOT / 'farmion/index.html').write_text(deeper(page_html(read('content.json'))), encoding='utf-8')
+
+
 if __name__ == '__main__':
-    content = json.loads((SOURCE / 'content.json').read_text(encoding='utf-8'))
-    (ROOT / 'index.html').write_text(page_html(content), encoding='utf-8')
-    print('Built press/index.html')
+    write_pages()
+    print('Built press/index.html and press/farmion/index.html')

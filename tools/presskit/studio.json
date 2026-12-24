@@ -1,0 +1,35 @@
+{
+  "studio": "Baer & Hoggo OÜ",
+  "contact": "baerandhoggo@gmail.com",
+  "short": "Baer & Hoggo OÜ is an independent European game studio. It's a small group of developers who each lead their own game and help build the others.",
+  "facts": [
+    ["Studio", "Baer & Hoggo OÜ"],
+    ["Type", "Independent game studio"],
+    ["Location", "European Union"],
+    ["Working on", "Farmion and Eternal Tide"],
+    ["Website", "baerandhoggo.com"]
+  ],
+  "kits": [
+    {
+      "path": "farmion/",
+      "name": "Farmion",
+      "logo": "../assets/farmion/logo.webp",
+      "picture": "../assets/farmion/tulip-canal.webp",
+      "line": "Facts, texts, 15 screenshots, logos and a PDF.",
+      "download": "downloads/Farmion-Press-Assets.zip"
+    }
+  ],
+  "logos": [
+    {"file": "studio-logo.png", "title": "Black logo", "back": "is-paper"},
+    {"file": "studio-logo-white.png", "title": "White logo", "back": "is-plum"},
+    {"file": "studio-head-white.png", "title": "White mark", "back": "is-plum"},
+    {"file": "studio-mascot.png", "title": "Mascots", "back": "is-plum"}
+  ],
+  "socials": [
+    ["discord", "Discord", "https://discord.gg/mbnb2mC4K5"],
+    ["youtube", "YouTube", "https://www.youtube.com/@BaerAndHoggo"],
+    ["x", "X", "https://x.com/BaerAndHoggo"],
+    ["tiktok", "TikTok", "https://www.tiktok.com/@baerandhoggo"],
+    ["instagram", "Instagram", "https://www.instagram.com/baerandhoggo.games/"]
+  ]
+}
