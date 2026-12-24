@@ -1,4 +1,4 @@
-"""The home, Farmion, Eternal Tide and Crown & Coffer pages. Edit the text here, then run:
+"""The home, Farmion, Eternal Tide, Crown & Coffer and "page not found" pages. Edit the text here, then run:
 
     python tools/site/pages.py
     python tools/stamp_assets.py
@@ -113,6 +113,45 @@ def page(path, here, title, desc, body, og, theme, cls='', head=''):
 </html>
 '''
     out = ROOT / path / 'index.html'; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding='utf-8', newline='\n')
+
+def missing():
+    """404.html, which GitHub Pages shows for any address with no page. It is shown at whatever address was asked for, however
+    deep, so all it loads and links to is written from the root. Search engines leave it out (noindex)."""
+    r = '/'
+    (ROOT / '404.html').write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Baer &amp; Hoggo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#150e1e">
+  <link rel="icon" type="image/png" href="{r}assets/bh-icon.png">
+{font(r, 'Rakkas', 'Nunito')}  <link rel="stylesheet" href="{r}css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="{r}js/site.js"></script>
+</head>
+<body>
+{header(r, '')}
+
+<main id="main">
+<section class="hero hero-lost">
+    <div class="art">{img(r, 'assets/farmion/corn-maze-night.webp', '', lazy=False, sizes='(max-width: 899px) 180vw, 100vw')}</div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Lost in the corn</h1>
+        <p>There is no page here.<br>It may have moved, or the link has a typo.</p>
+        <div class="btns"><a class="btn btn-main" href="{r}">Back to the home page</a><a class="btn btn-line" href="{r}#games">Our games</a></div>
+      </div>
+    </div>
+</section>
+</main>
+
+{footer(r)}
+</body>
+</html>
+''', encoding='utf-8', newline='\n')
 
 def moved(old, new, name):
     """A page that sends its visitors on, for one whose address changed: links to the old address keep working."""
@@ -492,6 +531,7 @@ if __name__ == '__main__':
     page('eternal-tide/', 'eternal-tide', 'Eternal Tide | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Eternal Tide is a strategy game in development at Baer &amp; Hoggo.', eternal_tide, 'eternal-tide', '#0e0f22', 'eternal-tide', font('../', 'Cinzel', 'Nunito'))
     page('crown-and-coffer/', 'crown-and-coffer', 'Crown &amp; Coffer | Medieval strategy game', 'Lead a medieval nation, buy soldiers and buildings, place your army on the board and watch battles play out against other players&#39; armies.', crown_and_coffer, 'crown-and-coffer', '#efe4cb', 'crown-and-coffer', font('../', 'Fondamento', 'Nunito'))
     moved('widdershins/', 'eternal-tide/', 'Eternal Tide')  # its name until 23 December 2026
+    missing()
     moved('press/farmion/', 'farmion/press/', 'Farmion Press Kit')
     # The privacy page is written by hand; only its menu and footer come from here.
     privacy = ROOT / 'privacy/index.html'; text = privacy.read_text(encoding='utf-8')
