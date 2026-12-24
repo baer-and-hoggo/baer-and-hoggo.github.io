@@ -24,6 +24,8 @@ HATS = f"{DEVLOG}/2026-12-22--animal-hats-facial-hair-and-glasses-in-the-game.pn
 # name: (picture or clip, second in the clip or None, part to keep as left, top, right, bottom from 0 to 1)
 PICTURES = {
     "farmer": (f"{FILM}/stills/art-farmer.png", None, (.06, .0, .98, .92)),
+    # behind the farmer and the animals on the home page: the part left of the tractor, so nobody stands in front of it
+    "fields": (f"{FILM}/stills/art-event.png", None, (0, .2, .615, .888)),
     "village": (f"{FILM}/shots/brick-by-brick.mov", 9.3, None),
     "autumn": (f"{FILM}/shots/fields-up-the-hill.mov", 3.3, None),
     "rain": (f"{FILM}/shots/rain-from-afar.mov", 3.9, None),
@@ -46,6 +48,9 @@ SCREENSHOTS = ("tulip-canal wheat-pair turn-the-soil waterfall-ponds pumpkin-hou
 ANIMALS = "cow sheep alpaca corgi duck pig hedgehog goat frog reindeer chicken peacock rabbit yak goose".split()
 
 
+WIDE = {"fields"}  # fills the page from edge to edge, so it stays wider than the rest
+
+
 def keep(source, second, box, path):
     """Save the picture this computer has into the site's own kept copy."""
     source = GAME / source
@@ -59,15 +64,16 @@ def keep(source, second, box, path):
         image = Image.open(source).convert("RGB")
     if box:
         image = image.crop([round(part * side) for part, side in zip(box, image.size * 2)])
-    if image.width > 1920:
-        image = image.resize((1920, round(image.height * 1920 / image.width)), Image.LANCZOS)
+    most = 2400 if path.stem in WIDE else 1920
+    if image.width > most:
+        image = image.resize((most, round(image.height * most / image.width)), Image.LANCZOS)
     image.save(path, quality=88, optimize=True)
 
 
 def web(source, name):
     """The page's own copies: full width, and 800 wide for small places and phones."""
     image = Image.open(source)
-    for suffix, width in (("", 1920), ("-s", 800)):
+    for suffix, width in (("", 2400 if name in WIDE else 1920), ("-s", 1100 if name in WIDE else 800)):
         if suffix and image.width <= 800:
             continue
         w = min(width, image.width)

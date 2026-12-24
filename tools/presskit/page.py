@@ -99,7 +99,7 @@ def page_html(C):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farmion Press Kit | Baer &amp; Hoggo OÜ</title>
   <meta name="description" content="The Farmion press kit: facts, screenshots, logos and contact details from Baer &amp; Hoggo OÜ.">
-  <meta name="theme-color" content="#1273c4">
+  <meta name="theme-color" content="#3d7ba9">
   <link rel="canonical" href="https://baerandhoggo.com/press/">
   <meta property="og:image" content="https://baerandhoggo.com/assets/og/farmion.jpg">
   <link rel="icon" type="image/png" href="../assets/bh-icon.png">

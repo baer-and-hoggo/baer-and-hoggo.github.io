@@ -138,8 +138,9 @@ def home(r):
 </section>
 
 <div id="games">
-<section class="band band-farmion farmion edge" id="farmion" aria-label="Farmion">
-  {sky()}
+<section class="band band-farmion farmion" id="farmion" aria-label="Farmion">
+  <div class="art">{img(r, 'assets/farmion/fields.webp', '', sizes='(max-width: 899px) 220vw, 100vw')}</div>
+  <div class="shade"></div>
   <div class="wrap band-row">
     <div class="band-text">
       <h2>{img(r, 'assets/farmion/logo.webp', 'Farmion', 'logo-farmion')}</h2>
@@ -149,7 +150,6 @@ def home(r):
     </div>
     <div class="lineup">{img(r, 'assets/farmion/lineup.webp', LINEUP, sizes='(max-width: 899px) 100vw, 60vw')}</div>
   </div>
-  <div class="grass" aria-hidden="true"></div>
 </section>
 
 <section class="band band-widdershins widdershins" id="widdershins" aria-label="Widdershins">
@@ -365,7 +365,7 @@ def widdershins(r):
 
 if __name__ == '__main__':
     page('', 'home', 'Baer &amp; Hoggo | Independent game studio', 'Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Widdershins.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
-    page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#1c5a12', 'farmion', font('../', 'Baloo2', 'Nunito'))
+    page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#385b23', 'farmion', font('../', 'Baloo2', 'Nunito'))
     page('widdershins/', 'widdershins', 'Widdershins | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Widdershins is a strategy game in development at Baer &amp; Hoggo.', widdershins, 'widdershins', '#0e0f22', 'widdershins', font('../', 'Cinzel', 'Nunito'))
     # The privacy page is written by hand; only its menu and footer come from here.
     privacy = ROOT / 'privacy/index.html'; text = privacy.read_text(encoding='utf-8')

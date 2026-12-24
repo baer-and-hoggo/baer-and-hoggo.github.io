@@ -5,7 +5,7 @@
 @font-face { font-family: Nunito; src: url(../assets/fonts/Nunito.woff) format("woff"); font-weight: 200 1000; font-display: swap; }
 
 :root { --ink: #150e1e; --ink-2: #1f1630; --line: rgb(255 255 255 / .13); --text: #fbf1e1; --muted: #c4b8cc; --accent: #ff9d42; --on-accent: #2b1204; --display: Rakkas, Georgia, serif; --bar: 84px; }
-.farmion { --ink: #2c7717; --ink-2: #235f12; --line: rgb(255 255 255 / .22); --text: #fff; --muted: #f1f9e6; --accent: #ffcb2e; --on-accent: #3b2100; --display: Baloo, Nunito, sans-serif; }
+.farmion { --ink: #456f2b; --ink-2: #385b23; --line: rgb(255 255 255 / .22); --text: #fff; --muted: #f1f9e6; --accent: #ffcb2e; --on-accent: #3b2100; --display: Baloo, Nunito, sans-serif; }
 .paper { --ink: #fff; --ink-2: #eaf5fd; --line: rgb(20 50 80 / .16); --text: #16283a; --muted: #43566a; --accent: #ffcb2e; --on-accent: #3b2100; --display: Baloo, Nunito, sans-serif; }
 .widdershins { --ink: #0e0f22; --ink-2: #171833; --line: rgb(229 189 82 / .25); --text: #f7eedb; --muted: #bdbbd2; --accent: #e9b94b; --on-accent: #2a1802; --display: Cinzel, Georgia, serif; }
 
@@ -64,15 +64,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .farmion .btn-line, .paper .btn-line { border: 0; background: #fff; color: #1d4a0e; box-shadow: inset 0 -5px 0 #cfe0c4, 0 7px 0 rgb(0 0 0 / .22); }
 .farmion .btn-line:hover, .paper .btn-line:hover { background: #fff; box-shadow: inset 0 -5px 0 #cfe0c4, 0 10px 0 rgb(0 0 0 / .22); }
 .btn-small { min-height: 44px; padding: 6px 18px; font-size: 1rem; border-radius: 10px; }
-.top .btn-steam { background: #7ccb2f; color: #12270a; border-radius: 11px; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .2); }
-.top .btn-steam:hover { background: #93dd49; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .2); }
+.top .btn-steam { background: #8dbd48; color: #12270a; border-radius: 11px; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .2); }
+.top .btn-steam:hover { background: #a5d062; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .2); }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* ---- type ---- */
 .title { font: 400 clamp(2.5rem, 5vw, 4.1rem)/1.04 var(--display); letter-spacing: -.005em; text-wrap: balance; }
 :is(.farmion, .paper) .title { font-weight: 800; line-height: 1; }
 /* Farmion's own headings: big, white and outlined, like the game's logo */
-.pop { font: 800 clamp(3rem, 6vw, 5.6rem)/.96 Baloo, sans-serif; letter-spacing: -.01em; color: #fff; text-wrap: balance; -webkit-text-stroke: clamp(8px, .75vw, 12px) var(--rim, #17480b); paint-order: stroke fill; filter: drop-shadow(0 6px 0 rgb(0 0 0 / .24)); }
+.pop { font: 800 clamp(3rem, 6vw, 5.6rem)/.96 Baloo, sans-serif; letter-spacing: -.01em; color: #fff; text-wrap: balance; -webkit-text-stroke: clamp(8px, .75vw, 12px) var(--rim, #2b4a1c); paint-order: stroke fill; filter: drop-shadow(0 6px 0 rgb(0 0 0 / .24)); }
 .widdershins .title { font-weight: 800; font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.12; }
 .lead { font-size: clamp(1.14rem, 1.5vw, 1.32rem); line-height: 1.55; color: var(--muted); max-width: 34em; text-wrap: pretty; }
 .head { display: grid; gap: 16px; max-width: 780px; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -105,10 +105,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tags { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 800; color: var(--text); }
 .tags li { display: flex; align-items: center; gap: 9px; }
 .tags li::before { content: ""; width: 9px; height: 9px; background: var(--accent); border-radius: 2px; }
-.band-farmion { overflow: visible; --edge: #1273c4; --ground: clamp(110px, 11.5vw, 210px); --rim: #0b4478; background: linear-gradient(#1273c4, #2f9bea 45%, #9bdcff); padding: clamp(84px, 8vw, 128px) 0 clamp(20px, 2vw, 32px); }
+.band-farmion { overflow: visible; padding: clamp(150px, 16vw, 330px) 0 clamp(20px, 2.4vw, 44px); background: #4c7a35; }
 .band-farmion .band-row { grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); align-items: center; }
-.band-farmion .band-text { padding-bottom: 130px; }
-.band-farmion .lead, .band-farmion .tags { color: #fff; text-shadow: 0 1px 10px rgb(4 50 96 / .6); }
+.band-farmion .band-text { padding-bottom: clamp(20px, 4vw, 80px); }
+.band-farmion .lead, .band-farmion .tags { text-shadow: 0 1px 12px rgb(10 34 40 / .7); }
+/* the picture has the steps in its own top edge, so its sky runs on into the section above */
+.band-farmion :is(.art, .shade) { top: -39px; mask: url(../assets/farmion/steps.png) 50% 0 / 768px 40px repeat-x, linear-gradient(#000 0 0) 0 39px / 100% 100% no-repeat; }
+.band-farmion .art > img { object-position: 50% 100%; }
+.band-farmion .shade { background: linear-gradient(90deg, rgb(12 40 46 / .74), rgb(12 40 46 / .58) 26%, rgb(12 40 46 / .22) 42%, transparent 54%); }
 
 /* ---- sky, clouds, grass and stepped edges, in blocks of eight pixels ---- */
 .sky { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
@@ -123,6 +127,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .f-call .sky i:nth-child(2) { left: 80%; }
 .grass { position: absolute; inset: auto 0 0; z-index: -1; height: var(--ground, 200px); background: url(../assets/farmion/grass.png) 50% 0 / 1280px 416px repeat-x; image-rendering: pixelated; }
 .lineup img { width: 100%; }
+.band-farmion .lineup { align-self: end; } /* so they stand on the road, however tall the text is */
 .edge { position: relative; isolation: isolate; }
 .edge::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 40px; z-index: 3; background: var(--edge, var(--ink)); mask: url(../assets/farmion/steps.png) 50% 100% / 768px 40px repeat-x; pointer-events: none; }
 .band-widdershins { min-height: min(100svh, 980px); display: grid; align-items: center; padding: 96px 0; background: #0e0f22; }
@@ -157,7 +162,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 44px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .12); font-size: .94rem; }
 
 /* ---- Farmion page ---- */
-.f-hero { min-height: min(100svh, 1040px); background: #17480b; }
+.f-hero { min-height: min(100svh, 1040px); background: #2b4a1c; }
 .f-hero .art img { inset: 0 auto 0 25%; object-position: 50% 30%; }
 .f-hero .art .spill { left: -75%; transform: scaleX(-1); }
 .f-hero .shade { background: linear-gradient(90deg, rgb(8 34 6 / .86), rgb(8 34 6 / .6) 32%, transparent 52%); }
@@ -171,10 +176,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .f-part { padding: clamp(64px, 7vw, 108px) 0; }
 .f-part .lead, .f-call .lead, .f-full .lead { color: #fff; font-weight: 700; }
 .f-part .head { margin-bottom: clamp(28px, 3vw, 44px); }
-.f-green { --edge: #2c7717; background: linear-gradient(#2c7717, #35871c); padding-bottom: clamp(110px, 11vw, 160px); }
-.f-sky { --edge: #1273c4; --rim: #0b4478; background: linear-gradient(#1273c4, #2f9bea 50%, #9bdcff 82%); }
+.f-green { --edge: #456f2b; background: linear-gradient(#456f2b, #557f36); padding-bottom: clamp(110px, 11vw, 160px); }
+.f-sky { --edge: #3d7ba9; --rim: #1f4a66; background: linear-gradient(#3d7ba9, #7ab1cd 50%, #cfe5e6 82%); }
 .f-rose { --edge: #c4325c; --rim: #6d1230; background: linear-gradient(#c4325c, #b22a62); padding-bottom: clamp(110px, 11vw, 160px); }
-.shot { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 18px; border: 5px solid #fff; background: #17480b; box-shadow: 0 8px 0 rgb(0 0 0 / .2); cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+.shot { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 18px; border: 5px solid #fff; background: #2b4a1c; box-shadow: 0 8px 0 rgb(0 0 0 / .2); cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
 .shot:hover { transform: translateY(-5px); box-shadow: 0 13px 0 rgb(0 0 0 / .2); }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .shot:hover img { transform: scale(1.05); }
@@ -186,7 +191,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .herd { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 1.4%; padding: 6px 0 36px; }
 .herd li { width: 11%; }
 .herd img { width: 100%; }
-.f-full { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(96vh, 1000px); background: #17480b; }
+.f-full { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(96vh, 1000px); background: #2b4a1c; }
 .f-full .wrap { display: grid; justify-items: start; gap: 18px; padding: 120px 0 clamp(56px, 6vw, 92px); }
 .f-full .lead { max-width: 32em; text-shadow: 0 1px 12px rgb(4 24 4 / .8); }
 .f-full .shade { background: linear-gradient(transparent 42%, rgb(8 34 6 / .84)); }
@@ -263,7 +268,7 @@ dialog img { width: 100%; max-height: 82vh; object-fit: contain; border: 0; bord
 .dialog-bar button:hover { background: rgb(255 255 255 / .28); }
 
 /* ---- press and privacy ---- */
-.mast { position: relative; isolation: isolate; padding: calc(var(--bar) + clamp(64px, 7vw, 104px)) 0 clamp(80px, 7vw, 108px); color: #fff; background: linear-gradient(#1273c4, #2f9bea); --rim: #0b4478; }
+.mast { position: relative; isolation: isolate; padding: calc(var(--bar) + clamp(64px, 7vw, 104px)) 0 clamp(80px, 7vw, 108px); color: #fff; background: linear-gradient(#3d7ba9, #7ab1cd); --rim: #1f4a66; }
 .mast .wrap { display: grid; justify-items: start; gap: 18px; }
 .mast .lead { color: #fff; font-weight: 700; }
 .prose { width: min(800px, 100% - 56px); margin-inline: auto; padding: clamp(48px, 6vw, 84px) 0; }
@@ -310,7 +315,7 @@ dialog img { width: 100%; max-height: 82vh; object-fit: contain; border: 0; bord
   .hero-city .art > img { inset: 0; object-position: 45% 50%; }
   .band-widdershins .art > img { inset: 0; object-position: 54% 50%; }
   .hero-city .shade { background: linear-gradient(rgb(14 15 34 / .5), transparent 18%, transparent 55%, #0e0f22 98%); }
-  .f-hero { --fade: #17480b; }
+  .f-hero { --fade: #2b4a1c; }
   .f-hero .art { height: 56svh; }
   .f-hero .art .main { left: 0; object-position: 34% 50%; }
   .f-hero .art .spill { display: none; }
@@ -323,7 +328,9 @@ dialog img { width: 100%; max-height: 82vh; object-fit: contain; border: 0; bord
   .band-farmion .band-row, .band-row, .studio-row, .f-more { grid-template-columns: minmax(0, 1fr); }
   .band-farmion .band-row { gap: 18px; }
   .band-farmion .band-text { padding-bottom: 0; }
+  .band-farmion { padding-top: 92px; }
   .band-farmion .lineup { margin: 0 -14px; }
+  .band-farmion .shade { background: linear-gradient(rgb(12 40 46 / .62), rgb(12 40 46 / .5) 52%, transparent 74%); }
   .sky i { scale: .62; opacity: .28; }
   .f-facts dl { grid-template-columns: 1fr 1fr; padding: 18px 0 56px; }
   .f-facts dd { font-size: 1.24rem; }
