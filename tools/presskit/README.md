@@ -12,14 +12,14 @@ Do not use em dashes in promotional or press kit copy, including page titles and
 - `../../press/styles.css` and `../../press/app.js`: press page presentation and interactions.
 - `../../css/site.css` and `../../js/site.js`: the look, menu and picture viewer shared by every page.
 - `../../press/assets/ui-icons.svg`: shared navigation/social icons and Netherlands/Estonia flags. Icon buttons have accessible names and hover/focus labels.
-- `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `widdershins/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press page after changing them there.
+- `../site/pages.py`: writes the home page and the game pages (`index.html`, `farmion/`, `eternal-tide/`) and the menu and footer of the privacy page. New games are added to its `GAMES` list. `page.py` copies the header and footer from the Farmion page, so rebuild the press page after changing them there.
 - `../art/farmion.py` and `../art/gameplay.py`: export the pictures and clips from the two game projects. Farmion's sources (trailer frames, Steam screenshots) are not in git, so the script keeps its own copies in `../art/farmion/` and here in `press/assets/screenshots/`, and works from those on a computer without them.
 
 After editing the site's CSS or JS, exporting pictures or rebuilding any page, run `python tools/stamp_assets.py` last, so browsers fetch the new files.
 
 Run `python tools/presskit/build.py` from the repo root with Python and Pillow installed. The PDF is an HTML page printed by Edge or Chrome, so one of them must be on the machine; the build stops if a text no longer fits its page. Run `python -m http.server 8766 --bind 127.0.0.1` from the repo root to preview the whole site.
 
-Both pages and the PDF use Farmion's in-game fonts: Baloo 2 at weight 800 for headings and Nunito for body text. The unmodified variable font files in `press/assets/fonts/` come from `Content/VoxelFarm/UI/Fonts/` in the game project. Their SIL Open Font License is included in `OFL.txt`; `fonts.css` serves the PDF tools; the web pages load smaller copies from `assets/fonts/`, together with Rakkas (studio) and Cinzel (Widdershins), both under the same license.
+Both pages and the PDF use Farmion's in-game fonts: Baloo 2 at weight 800 for headings and Nunito for body text. The unmodified variable font files in `press/assets/fonts/` come from `Content/VoxelFarm/UI/Fonts/` in the game project. Their SIL Open Font License is included in `OFL.txt`; `fonts.css` serves the PDF tools; the web pages load smaller copies from `assets/fonts/`, together with Rakkas (studio) and Cinzel (Eternal Tide), both under the same license.
 
 The release window also appears in `index.html` and `farmion/index.html`; keep both in step with the `Planned release` fact.
 

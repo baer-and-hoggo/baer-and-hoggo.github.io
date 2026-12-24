@@ -10,7 +10,7 @@ import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / 'index.html', ROOT / 'farmion' / 'index.html', ROOT / 'widdershins' / 'index.html', ROOT / 'press' / 'index.html',
+PAGES = [ROOT / 'index.html', ROOT / 'farmion' / 'index.html', ROOT / 'eternal-tide' / 'index.html', ROOT / 'press' / 'index.html',
          ROOT / 'privacy' / 'index.html']
 ASSET = re.compile(r'(href|src)="((?:\.\./)*(?:[\w-]+/)*[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 

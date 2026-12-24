@@ -1,11 +1,11 @@
-"""The home, Farmion and Widdershins pages. Edit the text here, then run:
+"""The home, Farmion and Eternal Tide pages. Edit the text here, then run:
 
     python tools/site/pages.py
     python tools/stamp_assets.py
     python tools/presskit/page.py
 
 A new game: add it to GAMES (it then appears in the menu, on the home page and in the footer) and give it a page
-function like farmion() or widdershins(), with a page(...) line at the bottom. Its pictures join the home page's
+function like farmion() or eternal_tide(), with a page(...) line at the bottom. Its pictures join the home page's
 background through WALL in tools/art/wall.py.
 """
 from pathlib import Path
@@ -22,7 +22,7 @@ OUT = 'target="_blank" rel="noopener"'
 # folder, name, the line under it in the menu, the menu picture
 GAMES = [
     ('farmion', 'Farmion', 'Farming and life sim', 'assets/farmion/tractor-s.webp'),
-    ('widdershins', 'Widdershins', 'Horde strategy', 'assets/widdershins/game/city-s.webp'),
+    ('eternal-tide', 'Eternal Tide', 'Horde strategy', 'assets/eternal-tide/game/titan-s.webp'),
 ]
 
 def icon(r, n): return f'<svg class="icon" aria-hidden="true"><use href="{r}press/assets/ui-icons.svg#{n}"></use></svg>'
@@ -31,7 +31,7 @@ def img(r, src, alt, cls='', lazy=True, sizes='', small=True):
     if small and (ROOT / s).exists(): at = f' srcset="{r}{s} {Image.open(ROOT / s).width}w, {r}{src} {w}w" sizes="{sizes or "100vw"}"'
     return f'<img src="{r}{src}"{at} alt="{alt}" width="{w}" height="{h}"' + (f' class="{cls}"' if cls else '') + (' loading="lazy"' if lazy else ' fetchpriority="high"') + '>'
 def painting(r, scene, lazy=False):
-    return (f'<div class="art">{img(r, f"assets/widdershins/game/{scene}.webp", "", lazy=lazy, sizes="(max-width: 899px) 240vw, 100vw")}</div>\n    <div class="shade"></div>')
+    return (f'<div class="art">{img(r, f"assets/eternal-tide/game/{scene}.webp", "", lazy=lazy, sizes="(max-width: 899px) 240vw, 100vw")}</div>\n    <div class="shade"></div>')
 def shot(r, name, alt, words, sizes, folder='farmion'):
     src = f'assets/{folder}/{name}.webp'
     return f'<button type="button" class="shot" data-full="{r}{src}" data-words="{words}" aria-label="Enlarge: {words}">{img(r, src, alt, sizes=sizes)}<span>{words}</span></button>'
@@ -113,6 +113,23 @@ def page(path, here, title, desc, body, og, theme, cls='', head=''):
 '''
     out = ROOT / path / 'index.html'; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding='utf-8', newline='\n')
 
+def moved(old, new, name):
+    """A page that sends its visitors on, for a game that was renamed: links to the old address keep working."""
+    url = f'https://baerandhoggo.com/{new}'; out = ROOT / old / 'index.html'; out.parent.mkdir(exist_ok=True)
+    out.write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{name}</title>
+  <link rel="canonical" href="{url}">
+  <meta http-equiv="refresh" content="0; url=../{new}">
+  <script>location.replace('../{new}' + location.search + location.hash)</script>
+</head>
+<body><p>This page is now at <a href="../{new}">{url}</a>.</p></body>
+</html>
+''', encoding='utf-8', newline='\n')
+
 LOGO = Image.open(ROOT / 'assets/brand/logo-white.webp').size
 font = lambda r, *n: ''.join(f'  <link rel="preload" href="{r}assets/fonts/{f}.woff" as="font" type="font/woff" crossorigin>\n' for f in n)
 
@@ -152,14 +169,14 @@ def home(r):
   <div class="grass" aria-hidden="true"></div>
 </section>
 
-<section class="band band-widdershins widdershins" id="widdershins" aria-label="Widdershins">
-    {painting(r, 'beasts', True)}
+<section class="band band-eternal-tide eternal-tide" id="eternal-tide" aria-label="Eternal Tide">
+    {painting(r, 'titan', True)}
     <div class="wrap">
       <div class="band-text">
-        <h2>{img(r, 'assets/widdershins/wordmark.webp', 'Widdershins', 'logo-widdershins')}</h2>
+        <h2>{img(r, 'assets/eternal-tide/wordmark.webp', 'Eternal Tide', 'logo-eternal-tide')}</h2>
         <p class="lead">Command armies of up to 100,000 soldiers and fight the endless horde.</p>
         <ul class="tags"><li>Horde strategy game</li><li>In development</li></ul>
-        <div class="btns"><a class="btn btn-main" href="widdershins/">More about Widdershins</a></div>
+        <div class="btns"><a class="btn btn-main" href="eternal-tide/">More about Eternal Tide</a></div>
       </div>
     </div>
 </section>
@@ -296,27 +313,29 @@ def farmion(r):
 {VIEWER}'''
 
 # In-game clips and pictures, exported by tools/art/gameplay.py: name, words, and for pictures what they show.
-CLIPS = [('legion', 'A legion holds the line against the horde'), ('city', 'The horde takes over the city'), ('snow', 'One commander against an army in the snow'), ('town', 'From the battlefield to the whole map'), ('kegs', 'Blasting through the horde'), ('airbase', 'Helicopters at the air base')]
+CLIPS = [('titan', 'Cave Clans rush a titan'), ('landing', 'Longships land on the beach'), ('siege', 'A legion storms a Viking town at night'), ('burn', 'Flame tanks hold off the horde'),
+         ('rome', 'A year in Rome'), ('wake', "The Nomads' walking city, hunted across the dunes"), ('tanks', 'Rome against tanks'), ('legion', 'A legion holds the line against the horde'),
+         ('snow', 'One commander against an army in the snow'), ('town', 'From the battlefield to the whole map')]
 SHOTS = [('legion', 'Hold the line', 'Rows of Roman legionaries and archers holding back thousands of dark creatures in bursts of purple'),
-         ('station', 'Deep underground', 'Four soldiers firing in the dark halls of an underground pump station, with purple creatures all around them'),
-         ('beasts', 'Huge monsters', 'Two huge horned beasts with glowing craters on their backs at a street crossing covered in purple veins'),
+         ('titan', 'Wake a titan', 'A giant Roman in a red cape and a golden wreath, with a golden army rushing at one side and the purple horde at the other'),
+         ('siege', 'Storm the walls', 'A Viking town at night, its roofs on fire, with arrows flying over the wooden wall and its gate'),
          ('riders', 'Send in the cavalry', 'Hundreds of Roman riders in red charging into the back of the horde'),
-         ('winch', 'Guard the winch', 'Soldiers standing at a lit winch between shipping containers while a swarm closes in from the dark'),
-         ('town', 'Build a Roman town', 'A Roman town with red roofs, a domed white temple, wheat fields, gardens and wooden walls'),
+         ('wake', 'Live on the move', 'A huge walking city on many legs, with striped roofs and red sails, chased by a pack of giant insects'),
+         ('rome', 'Build Rome', 'A Roman city with an arena, a domed temple, a round market and golden domes between stone streets'),
          ('map', 'The whole map', 'The world map, with snowy mountains, a Roman town in red borders and the horde in a purple ring beside it'),
-         ('storm', 'Lightning strikes', 'Lightning striking inside a ring of burning rocks full of enemies')]
+         ('station', 'Deep underground', 'Four soldiers firing in the dark halls of an underground pump station, with purple creatures all around them')]
 
-def widdershins(r):
-    G = 'assets/widdershins/game'
+def eternal_tide(r):
+    G = 'assets/eternal-tide/game'
     nations = [('spqr', 'SPQR', '#7b1618', '#e5bd52'), ('napoleon', 'Napoleon', '#1f3c8c', '#e3c15c'), ('nomads', 'The Nomads', '#1e5c58', '#e8bd5c'), ('baer', 'Baer Corp', '#1b2a63', '#d8dce6'), ('', 'The Widdershin', '#512670', '#d8b8fa')]
     size = lambda n: 'width="{}" height="{}"'.format(*Image.open(ROOT / f'{G}/clip-{n}.webp').size)
     clips = ''.join(f'''<figure class="clip"><video controls muted playsinline preload="none" poster="{r}{G}/clip-{n}.webp" src="{r}{G}/clip-{n}.mp4" {size(n)} aria-label="{t}"></video><figcaption>{t}</figcaption></figure>''' for n, t in CLIPS)
-    shots = ''.join(shot(r, n, alt, t, '(max-width: 899px) 100vw, 60vw' if n == 'legion' else '(max-width: 899px) 50vw, 45vw', 'widdershins/game') for n, t, alt in SHOTS)
+    shots = ''.join(shot(r, n, alt, t, '(max-width: 899px) 100vw, 60vw' if n == 'legion' else '(max-width: 899px) 50vw, 45vw', 'eternal-tide/game') for n, t, alt in SHOTS)
     return f'''<section class="hero hero-city">
-    {painting(r, 'outbreak')}
+    {painting(r, 'landing')}
     <div class="wrap">
       <div class="hero-text">
-        <h1>{img(r, 'assets/widdershins/wordmark.webp', 'Widdershins', lazy=False)}</h1>
+        <h1>{img(r, 'assets/eternal-tide/wordmark.webp', 'Eternal Tide', lazy=False)}</h1>
         <p>Command an army of up to 100,000 soldiers and fight the endless horde.</p>
         <div class="btns"><a class="btn btn-main" href="#clips">Watch gameplay</a><a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
       </div>
@@ -347,15 +366,15 @@ def widdershins(r):
 <section class="part part-nations" id="nations" aria-labelledby="nations-title">
   <div class="wrap">
     <div class="head"><h2 class="title" id="nations-title">Choose your nation</h2><p class="lead">Play as Rome, Napoleon, the Nomads, Baer Corp or the horde.</p></div>
-    <ul class="nations">{''.join(f'<li style="--field:{f};--trim:{c}">' + (img(r, f'assets/widdershins/emblem-{k}.webp', '') if k else '<span class="eyes" aria-hidden="true"></span>') + f'{n}</li>' for k, n, f, c in nations)}</ul>
+    <ul class="nations">{''.join(f'<li style="--field:{f};--trim:{c}">' + (img(r, f'assets/eternal-tide/emblem-{k}.webp', '') if k else '<span class="eyes" aria-hidden="true"></span>') + f'{n}</li>' for k, n, f, c in nations)}</ul>
   </div>
 </section>
 
-<section class="call horde" aria-labelledby="call-title">
-    <div class="art">{img(r, f'{G}/heart.webp', '')}</div>
+<section class="call night" aria-labelledby="call-title">
+    <div class="art">{img(r, f'{G}/siege.webp', '')}</div>
     <div class="shade"></div>
     <div class="wrap">
-      <h2 class="title" id="call-title">Follow Widdershins</h2>
+      <h2 class="title" id="call-title">Follow Eternal Tide</h2>
       <p class="lead">The game is in development. Join our Discord for news and pictures.</p>
       <div class="btns"><a class="btn btn-main" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a><a class="btn btn-line" href="https://www.youtube.com/@BaerAndHoggo" {OUT}>{icon(r, 'youtube')}YouTube</a></div>
     </div>
@@ -364,9 +383,10 @@ def widdershins(r):
 {VIEWER}'''
 
 if __name__ == '__main__':
-    page('', 'home', 'Baer &amp; Hoggo | Independent game studio', 'Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Widdershins.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
+    page('', 'home', 'Baer &amp; Hoggo | Independent game studio', 'Baer &amp; Hoggo is an independent game studio from the Netherlands and Estonia, working on Farmion and Eternal Tide.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
     page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#1c5a12', 'farmion', font('../', 'Baloo2', 'Nunito'))
-    page('widdershins/', 'widdershins', 'Widdershins | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Widdershins is a strategy game in development at Baer &amp; Hoggo.', widdershins, 'widdershins', '#0e0f22', 'widdershins', font('../', 'Cinzel', 'Nunito'))
+    page('eternal-tide/', 'eternal-tide', 'Eternal Tide | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Eternal Tide is a strategy game in development at Baer &amp; Hoggo.', eternal_tide, 'eternal-tide', '#0e0f22', 'eternal-tide', font('../', 'Cinzel', 'Nunito'))
+    moved('widdershins/', 'eternal-tide/', 'Eternal Tide')  # its name until 23 December 2026
     # The privacy page is written by hand; only its menu and footer come from here.
     privacy = ROOT / 'privacy/index.html'; text = privacy.read_text(encoding='utf-8')
     text = re.sub(r'<header class="top">.*?</header>', lambda _: header('../', 'privacy').split('\n', 1)[1], text, flags=re.S)
