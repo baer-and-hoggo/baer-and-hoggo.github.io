@@ -88,6 +88,8 @@ for name, picture in PICTURES.items():
 for number, name in enumerate(SCREENSHOTS, 1):
     keep(f"{STEAM}/{number:02}-{name}.png", None, None, PRESS / f"farmion-{name}.jpg")
     web(PRESS / f"farmion-{name}.jpg", name)
+for name in ("maze-404", "maze-404-tall"):  # drawn by maze404.py
+    web(KEPT / f"{name}.jpg", name)
 for name in ANIMALS:
     source = GAME / f"Content/VoxelFarm/Objects/Animals/cozy_{name}_Thumbnail.png"
     if source.exists():

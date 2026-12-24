@@ -136,12 +136,12 @@ def missing():
 
 <main id="main">
 <section class="hero hero-lost">
-    <div class="art">{img(r, 'assets/farmion/corn-maze-night.webp', '', lazy=False, sizes='(max-width: 899px) 180vw, 100vw')}</div>
+    <div class="art"><picture><source media="(max-width: 899px)" srcset="{r}assets/farmion/maze-404-tall-s.webp 800w, {r}assets/farmion/maze-404-tall.webp 1080w" sizes="100vw">{img(r, 'assets/farmion/maze-404.webp', 'A corn maze at night, its paths cut in the shape of 404', lazy=False)}</picture></div>
     <div class="shade"></div>
     <div class="wrap">
       <div class="hero-text">
         <h1>Lost in the corn</h1>
-        <p>There is no page here.<br>It may have moved, or the link has a typo.</p>
+        <p>Page not found.<br>It may have moved, or the link has a typo.</p>
         <div class="btns"><a class="btn btn-main" href="{r}">Back to the home page</a><a class="btn btn-line" href="{r}#games">Our games</a></div>
       </div>
     </div>
