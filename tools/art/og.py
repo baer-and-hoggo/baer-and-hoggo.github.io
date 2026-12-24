@@ -1,8 +1,8 @@
-"""Make the pictures a link to the site is shown with (1200 by 630): the studio's and Eternal Tide's.
+"""Make the pictures a link to the site is shown with (1200 by 630): the studio's, Eternal Tide's and Crown & Coffer's.
 
     python tools/art/og.py
 
-Run it after wall.py and gameplay.py. Writes assets/og/home.jpg and assets/og/eternal-tide.jpg.
+Run it after wall.py, gameplay.py and crown_and_coffer.py. Writes assets/og/home.jpg, eternal-tide.jpg and crown-and-coffer.jpg.
 """
 from pathlib import Path
 
@@ -48,4 +48,8 @@ game = filled("assets/eternal-tide/game/landing.webp")
 shaded(game, "#0e0f22", lambda x, y: .78 - x * 1.25)
 logo(game, "assets/eternal-tide/wordmark.webp", 600, 340, 315)
 game.save(ROOT / "assets/og/eternal-tide.jpg", quality=88)
+
+cc = filled("assets/crown-and-coffer/field-of-crowns.webp", across=.42, down=.5)
+logo(cc, "assets/crown-and-coffer/logo.webp", 470, 275, 315)
+cc.save(ROOT / "assets/og/crown-and-coffer.jpg", quality=88)
 print("link pictures written")

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 15 372 668">
+<!-- The Mongols: the tamga of Möngke-Temür, khan of the Golden Horde 1266-1280, from "Tamga Mengu-Timur" (Wikimedia Commons, CC0, Andrey Pertsev), gold edged in ink. -->
+<defs><clipPath id="a"><path d="m0 0h375v650h-375V0"/></clipPath></defs>
+<g fill="none" stroke="#2B1F14" stroke-width="64"><path d="m208 280v-70m-153 440v-364h306v364l-160-183" clip-path="url(#a)"/><circle cx="208" cy="128" r="80"/></g>
+<g fill="none" stroke="#E0B54A" stroke-width="40"><path d="m208 280v-70m-153 440v-364h306v364l-160-183" clip-path="url(#a)"/><circle cx="208" cy="128" r="80"/></g>
+</svg>

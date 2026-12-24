@@ -11,15 +11,15 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/home"
-F, W = "assets/farmion/{}.webp".format, "assets/eternal-tide/game/{}.webp".format
+F, W, C = "assets/farmion/{}.webp".format, "assets/eternal-tide/game/{}.webp".format, "assets/crown-and-coffer/{}.webp".format
 WALL = [
-    [F("tulip-canal"), W("titan"), F("harvest"), W("station"), F("first-snow"), W("swarm")],
-    [W("city"), F("village"), W("winch"), F("autumn"), W("landing"), F("rain")],
-    [F("tractor"), W("town"), F("waterfall-ponds"), W("heart"), F("orchard-terraces"), W("storm")],
-    [W("legion"), F("first-snow"), W("clip-snow"), F("by-the-lanterns"), W("siege"), F("harvest")],
-    [F("corn-maze-night"), W("riders"), F("rain"), W("rome"), F("flight"), W("station")],
-    [W("wake"), F("orchard-terraces"), W("titan"), F("farmer"), W("winch"), F("village")],
-    [F("tulip-canal"), W("storm"), F("tractor"), W("heart"), F("harvester"), W("city")],
+    [F("tulip-canal"), W("titan"), C("meadow"), F("harvest"), W("station"), C("market")],
+    [W("city"), C("duel"), F("village"), W("winch"), C("mountains"), F("autumn")],
+    [F("tractor"), W("town"), C("map"), F("waterfall-ponds"), W("heart"), C("desert")],
+    [W("legion"), F("first-snow"), C("bolts"), W("clip-snow"), F("by-the-lanterns"), W("siege")],
+    [C("town"), F("corn-maze-night"), W("riders"), C("meadow"), F("rain"), W("rome")],
+    [W("wake"), C("combos"), F("orchard-terraces"), W("titan"), C("duel"), F("farmer")],
+    [F("tulip-canal"), W("storm"), C("mountains"), F("tractor"), W("heart"), C("market")],
 ]
 
 

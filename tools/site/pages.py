@@ -1,12 +1,12 @@
-"""The home, Farmion and Eternal Tide pages. Edit the text here, then run:
+"""The home, Farmion, Eternal Tide and Crown & Coffer pages. Edit the text here, then run:
 
     python tools/site/pages.py
     python tools/stamp_assets.py
     python tools/presskit/page.py
 
 A new game: add it to GAMES (it then appears in the menu, on the home page and in the footer) and give it a page
-function like farmion() or eternal_tide(), with a page(...) line at the bottom. Its pictures join the home page's
-background through WALL in tools/art/wall.py.
+function like farmion(), eternal_tide() or crown_and_coffer(), with a page(...) line at the bottom. Its pictures join
+the home page's background through WALL in tools/art/wall.py.
 """
 from pathlib import Path
 import re
@@ -23,6 +23,7 @@ OUT = 'target="_blank" rel="noopener"'
 GAMES = [
     ('farmion', 'Farmion', 'Farming and life sim', 'assets/farmion/tractor-s.webp'),
     ('eternal-tide', 'Eternal Tide', 'Horde strategy', 'assets/eternal-tide/game/titan-s.webp'),
+    ('crown-and-coffer', 'Crown &amp; Coffer', 'Medieval strategy', 'assets/crown-and-coffer/meadow-s.webp'),
 ]
 
 def icon(r, n): return f'<svg class="icon" aria-hidden="true"><use href="{r}press/assets/ui-icons.svg#{n}"></use></svg>'
@@ -132,7 +133,12 @@ def moved(old, new, name):
 
 LOGO = Image.open(ROOT / 'assets/brand/logo-white.webp').size
 HEAD = Image.open(ROOT / 'assets/brand/head-white.webp').size
-font = lambda r, *n: ''.join(f'  <link rel="preload" href="{r}assets/fonts/{f}.woff" as="font" type="font/woff" crossorigin>\n' for f in n)
+def font(r, *n):
+    out = ''
+    for f in n:
+        ext, mime = ('ttf', 'font/ttf') if (ROOT / f'assets/fonts/{f}.ttf').exists() else ('woff', 'font/woff')
+        out += f'  <link rel="preload" href="{r}assets/fonts/{f}.{ext}" as="font" type="{mime}" crossorigin>\n'
+    return out
 
 LINEUP = 'The farmer with an alpaca, a cow, a sheep, a reindeer, a goat and a row of small animals'
 def sky(): return '<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
@@ -177,6 +183,19 @@ def home(r):
         <p class="lead">Command armies of up to 100,000 soldiers and fight the endless horde.</p>
         <ul class="tags"><li>Horde strategy game</li><li>In development</li></ul>
         <div class="btns"><a class="btn btn-main" href="eternal-tide/">More about Eternal Tide</a></div>
+      </div>
+    </div>
+</section>
+
+<section class="band band-crown-and-coffer crown-and-coffer" id="crown-and-coffer" aria-label="Crown &amp; Coffer">
+    <div class="art">{img(r, 'assets/crown-and-coffer/meadow.webp', '', sizes='(max-width: 899px) 220vw, 100vw')}</div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <div class="band-text">
+        <h2>{img(r, 'assets/crown-and-coffer/logo.webp', 'Crown &amp; Coffer', 'logo-crown-and-coffer')}</h2>
+        <p class="lead">Build a medieval army and a small town, then watch your soldiers fight other players&#39; armies.</p>
+        <ul class="tags"><li>Medieval strategy game</li><li>In development</li></ul>
+        <div class="btns"><a class="btn btn-main" href="crown-and-coffer/">More about Crown &amp; Coffer</a></div>
       </div>
     </div>
 </section>
@@ -376,10 +395,102 @@ def eternal_tide(r):
 
 {VIEWER}'''
 
+CC_SHOTS = [
+    ('market', 'Buy and place your army', 'The shop screen with units for sale at the top, your army board in the middle, your town on the left and the map on the right'),
+    ('combos', 'Make units work together', 'A unit picked on the army board, with lines showing which nearby units it helps and its card below'),
+    ('town', 'Build your town', 'Placing a Blacksmith in the town next to the keep, with a full army and a trebuchet on the board'),
+    ('map', 'Pick your path', 'The campaign map between big battles, showing raids, events and the road ahead'),
+    ('duel', 'Face other lords', 'The match screen before a battle between the Mongols and the Holy Roman Empire, showing both armies'),
+    ('desert', 'Watch the fight', 'Red riders charging into blue foot soldiers in the desert, with unit health bars at the top and bottom'),
+    ('bolts', 'Fire arrows', 'Flaming bolts flying across a green field into red foot soldiers behind tall shields'),
+    ('meadow', 'Spears against riders', 'Red pikemen holding long spears against charging blue riders in a green field'),
+    ('mountains', 'Fight in the mountains', 'Two medieval armies clashing on a rocky mountain pass'),
+]
+
+CC_PILLARS = [
+    ('Buy and upgrade units', 'Spend gold, wood and stone in the shop with no timer. Buy extra copies of a unit or building to make it stronger. There are 91 medieval units to find.'),
+    ('Place your army', 'Put soldiers, heroes and siege weapons on the board. Where units stand matters: units next to each other can help each other and set off strong combos in battle.'),
+    ('Build your town', 'Add buildings next to your keep to earn more gold and make your army stronger. Upgrade your keep to get better units, and build walls to protect it when you lose a battle.'),
+    ('Pick your path', 'Between big battles, choose where to go on the map: fight raids for loot, take event rewards or hire free soldiers. Every fourth round, your army fights a rival or another player&#39;s saved army.'),
+]
+
+CC_NATIONS = [
+    ('england', 'England', '#b23a3a', '#fff6e6', '#f5d887', 'Behind the stakes', 'Archers behind foot soldiers deal more damage.'),
+    ('france', 'France', '#2f4f9a', '#fff6e6', '#f5d887', 'En haie', 'Riders lined up side by side charge harder together.'),
+    ('holy-roman-empire', 'Holy Roman Empire', '#c9a52e', '#2b1f14', '#5b1b14', 'Pike square', 'Foot soldiers standing together share the damage they take.'),
+    ('mongols', 'Mongols', '#4f7a8a', '#fff6e6', '#f5d887', 'Feigned retreat', 'Horse archers fall back when enemies get close, then ride back in.'),
+    ('ayyubids', 'Ayyubids', '#2f6b3f', '#fff6e6', '#f5d887', 'Heat of Hattin', 'Front units on the sides slow enemies down while they stay alive.'),
+    ('byzantium', 'Byzantium', '#6b2d5c', '#fff6e6', '#f5d887', 'The City endures', 'The second row fights harder once your army drops below half health.'),
+]
+
+def crown_and_coffer(r):
+    shots = ''.join(shot(r, n, alt, t, '(max-width: 899px) 100vw, 64vw' if n == 'market' else '(max-width: 899px) 50vw, 33vw', 'crown-and-coffer') for n, t, alt in CC_SHOTS)
+    pillars = ''.join(f'<li><h3>{t}</h3><p>{b}</p></li>' for t, b in CC_PILLARS)
+    nations = ''.join(
+        f'<li style="--field:{field};--ink-on:{ink};--gold-on:{gold}">'
+        f'<span class="cc-crest"><img src="{r}assets/crown-and-coffer/emblem-{k}.svg" alt="" width="84" height="84" loading="lazy"></span>'
+        f'<h3>{name}</h3><span class="cc-passive">{passive}</span><p>{desc}</p></li>'
+        for k, name, field, ink, gold, passive, desc in CC_NATIONS
+    )
+    return f'''<section class="hero cc-hero">
+    <div class="art">{img(r, 'assets/crown-and-coffer/field-of-crowns.webp', '', lazy=False, sizes='(max-width: 899px) 220vw, 100vw')}</div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>{img(r, 'assets/crown-and-coffer/logo.webp', 'Crown &amp; Coffer', lazy=False)}</h1>
+        <p>Buy soldiers and buildings, place your army on the board and win five battles before your keep falls.</p>
+        <div class="btns"><a class="btn btn-main" href="#screenshots">See the game</a><a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
+      </div>
+    </div>
+</section>
+
+<section class="cc-facts" aria-label="Quick facts">
+  <div class="wrap"><dl>
+    <div><dt>Genre</dt><dd>Medieval strategy</dd></div>
+    <div><dt>Status</dt><dd>In development</dd></div>
+    <div><dt>Match length</dt><dd>25–40 minutes</dd></div>
+    <div><dt>Battles</dt><dd>Bots &amp; players&#39; armies</dd></div>
+  </dl></div>
+</section>
+
+<section class="part" id="screenshots" aria-labelledby="shots-title">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="shots-title">Screenshots</h2><p class="lead">From the shop and the map to the battlefield.</p></div>
+    <div class="cc-shots">{shots}</div>
+  </div>
+</section>
+
+<section class="part cc-alt" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="features-title">How it plays</h2><p class="lead">Real medieval nations and weapons. No magic or monsters.</p></div>
+    <ul class="cc-pillars">{pillars}</ul>
+  </div>
+</section>
+
+<section class="part" id="nations" aria-labelledby="nations-title">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="nations-title">Choose your nation</h2><p class="lead">Play as one of six nations. Each has its own special rule, three unique units and its own building.</p></div>
+    <ul class="cc-nations">{nations}</ul>
+  </div>
+</section>
+
+<section class="call cc-call" aria-labelledby="call-title">
+    <div class="art">{img(r, 'assets/crown-and-coffer/meadow.webp', '')}</div>
+    <div class="shade"></div>
+    <div class="wrap">
+      <h2 class="title" id="call-title">Follow Crown &amp; Coffer</h2>
+      <p class="lead">The game is in development. Join our Discord or YouTube for news and playtests.</p>
+      <div class="btns"><a class="btn btn-main" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a><a class="btn btn-line" href="https://www.youtube.com/@BaerAndHoggo" {OUT}>{icon(r, 'youtube')}YouTube</a></div>
+    </div>
+</section>
+
+{VIEWER}'''
+
 if __name__ == '__main__':
-    page('', 'home', 'Baer &amp; Hoggo | Independent European game studio', 'Baer &amp; Hoggo is an independent European game studio, working on Farmion and Eternal Tide.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
+    page('', 'home', 'Baer &amp; Hoggo | Independent European game studio', 'Baer &amp; Hoggo is an independent European game studio, working on Farmion, Eternal Tide and Crown &amp; Coffer.', home, 'home', '#150e1e', 'home', head=font('', 'Rakkas', 'Nunito') + ORG)
     page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#385b23', 'farmion', font('../', 'Baloo2', 'Nunito'))
     page('eternal-tide/', 'eternal-tide', 'Eternal Tide | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Eternal Tide is a strategy game in development at Baer &amp; Hoggo.', eternal_tide, 'eternal-tide', '#0e0f22', 'eternal-tide', font('../', 'Cinzel', 'Nunito'))
+    page('crown-and-coffer/', 'crown-and-coffer', 'Crown &amp; Coffer | Medieval strategy game', 'Lead a medieval nation, buy soldiers and buildings, place your army on the board and watch battles play out against other players&#39; armies.', crown_and_coffer, 'crown-and-coffer', '#efe4cb', 'crown-and-coffer', font('../', 'Fondamento', 'Nunito'))
     moved('widdershins/', 'eternal-tide/', 'Eternal Tide')  # its name until 23 December 2026
     moved('press/farmion/', 'farmion/press/', 'Farmion Press Kit')
     # The privacy page is written by hand; only its menu and footer come from here.
