@@ -1,8 +1,8 @@
 """The press pages: the studio's own page and one press kit per game. Needs only Pillow, so they can be rebuilt without the PDF tools.
 
-Run `python tools/presskit/page.py` to rebuild press/index.html (the studio, from studio.json) and press/farmion/index.html
-(Farmion's kit, from content.json); build.py also calls it. Every path here is written as seen from press/: `deeper` moves a
-kit's paths one folder down.
+Run `python tools/presskit/page.py` to rebuild press/index.html (the studio, from studio.json) and farmion/press/index.html
+(Farmion's kit, from content.json); build.py also calls it. Every path here is written as seen from press/: `for_game` turns
+them into paths from a game's own folder.
 """
 from html import escape as E
 from pathlib import Path
@@ -33,9 +33,9 @@ def shell(tag):
     return part.replace(' aria-current="page"', '').replace('<a href="../press/">Press</a>', '<a href="../press/" aria-current="page">Press</a>')
 
 
-def deeper(html):
-    """The same page one folder down: every relative address gets one more step up."""
-    up = lambda url: url if re.match(r'(?:[a-z]+:|#|$)', url) else '../' + url
+def for_game(html):
+    """The same page two folders down, in <game>/press/: every address relative to press/ is turned into one from there."""
+    up = lambda url: url if re.match(r'(?:[a-z]+:|#|$)', url) else '../' + url if url.startswith('../') else '../../press/' + url
     html = re.sub(r'\b(href|src|data-full)="([^"]*)"', lambda m: f'{m[1]}="{up(m[2])}"', html)
     return re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(up(part) for part in m[1].split(', ')) + '"', html)
 
@@ -104,7 +104,7 @@ def page_html(C):
   <title>Farmion Press Kit | Baer &amp; Hoggo OÜ</title>
   <meta name="description" content="The Farmion press kit: facts, screenshots, logos and contact details from Baer &amp; Hoggo OÜ.">
   <meta name="theme-color" content="#3d7ba9">
-  <link rel="canonical" href="https://baerandhoggo.com/press/farmion/">
+  <link rel="canonical" href="https://baerandhoggo.com/farmion/press/">
   <meta property="og:image" content="https://baerandhoggo.com/assets/og/farmion.jpg">
   <link rel="icon" type="image/png" href="../assets/bh-icon.png">
   <link rel="preload" href="../assets/fonts/Baloo2.woff" as="font" type="font/woff" crossorigin>
@@ -124,7 +124,7 @@ def page_html(C):
   <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="pk-hero-text">
-      <a class="pk-up" href="./">Baer &amp; Hoggo press</a>
+      <a class="pk-up" href="../farmion/">Farmion</a>
       <h1>{picture('../assets/farmion/logo.webp', 'Farmion')}<span class="pop">Press kit</span></h1>
       <p class="lead">Screenshots, logos, texts and facts about Farmion. Please credit Baer &amp; Hoggo OÜ.</p>
       <div class="btns"><a class="btn btn-main" href="downloads/Farmion-Press-Assets.zip" download>{icon('download')}Download everything</a><a class="btn btn-line" href="mailto:{C['contact']}">{icon('mail')}Email us</a></div>
@@ -272,10 +272,11 @@ def studio_html(S):
 def write_pages():
     read = lambda name: json.loads((SOURCE / name).read_text(encoding='utf-8'))
     (ROOT / 'index.html').write_text(studio_html(read('studio.json')), encoding='utf-8')
-    (ROOT / 'farmion').mkdir(exist_ok=True)
-    (ROOT / 'farmion/index.html').write_text(deeper(page_html(read('content.json'))), encoding='utf-8')
+    kit = ROOT.parent / 'farmion/press'
+    kit.mkdir(exist_ok=True)
+    (kit / 'index.html').write_text(for_game(page_html(read('content.json'))), encoding='utf-8')
 
 
 if __name__ == '__main__':
     write_pages()
-    print('Built press/index.html and press/farmion/index.html')
+    print('Built press/index.html and farmion/press/index.html')

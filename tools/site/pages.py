@@ -114,8 +114,8 @@ def page(path, here, title, desc, body, og, theme, cls='', head=''):
     out = ROOT / path / 'index.html'; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding='utf-8', newline='\n')
 
 def moved(old, new, name):
-    """A page that sends its visitors on, for a game that was renamed: links to the old address keep working."""
-    url = f'https://baerandhoggo.com/{new}'; out = ROOT / old / 'index.html'; out.parent.mkdir(exist_ok=True)
+    """A page that sends its visitors on, for one whose address changed: links to the old address keep working."""
+    url = f'https://baerandhoggo.com/{new}'; to = '../' * old.count('/') + new; out = ROOT / old / 'index.html'; out.parent.mkdir(exist_ok=True)
     out.write_text(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,10 +123,10 @@ def moved(old, new, name):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{name}</title>
   <link rel="canonical" href="{url}">
-  <meta http-equiv="refresh" content="0; url=../{new}">
-  <script>location.replace('../{new}' + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url={to}">
+  <script>location.replace('{to}' + location.search + location.hash)</script>
 </head>
-<body><p>This page is now at <a href="../{new}">{url}</a>.</p></body>
+<body><p>This page is now at <a href="{to}">{url}</a>.</p></body>
 </html>
 ''', encoding='utf-8', newline='\n')
 
@@ -265,10 +265,10 @@ def farmion(r):
 </section>
 
 <section class="f-full f-seasons" id="seasons" aria-labelledby="seasons-title" data-seasons>
-    <div class="seasons">{img(r, 'assets/farmion/tulip-canal.webp', 'Tulip fields along a canal in spring, with a windmill', 'is-on')}{img(r, 'assets/farmion/autumn.webp', 'Fields on a hillside in autumn, with orange trees along a stream')}{img(r, 'assets/farmion/first-snow.webp', 'Snow falling on a red barn, a greenhouse and a pond')}</div>
+    <div class="seasons">{img(r, 'assets/farmion/tulip-canal.webp', 'Tulip fields along a canal in spring, with a windmill', 'is-on')}{img(r, 'assets/farmion/summer.webp', 'Rows of sunflowers in summer, with tractors harvesting wheat behind them')}{img(r, 'assets/farmion/autumn.webp', 'Fields on a hillside in autumn, with orange trees along a stream')}{img(r, 'assets/farmion/first-snow.webp', 'Snow falling on a red barn, a greenhouse and a pond')}</div>
     <div class="shade"></div>
-    <div class="wrap"><h2 class="pop" id="seasons-title">Farm through the seasons</h2><p class="lead">Spring flowers, autumn colours and winter snow change the farm through the year. Greenhouses let you grow in any season.</p>
-      <div class="pick" role="group" aria-label="Choose the season"><button type="button" aria-pressed="true">Spring</button><button type="button" aria-pressed="false">Autumn</button><button type="button" aria-pressed="false">Winter</button></div></div>
+    <div class="wrap"><h2 class="pop" id="seasons-title">Farm through the seasons</h2><p class="lead">Spring flowers, summer harvests, autumn colours and winter snow change the farm through the year. Greenhouses let you grow in any season.</p>
+      <div class="pick" role="group" aria-label="Choose the season"><button type="button" aria-pressed="true">Spring</button><button type="button" aria-pressed="false">Summer</button><button type="button" aria-pressed="false">Autumn</button><button type="button" aria-pressed="false">Winter</button></div></div>
 </section>
 
 <section class="f-part f-rose edge" id="style" aria-labelledby="style-title">
@@ -298,7 +298,7 @@ def farmion(r):
     <div class="wrap">
       <h2 class="pop" id="call-title">Wishlist Farmion</h2>
       <p class="lead">Steam will let you know when it's out.</p>
-      <div class="btns">{call}<a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a></div>
+      <div class="btns">{call}<a class="btn btn-line" href="{DISCORD}" {OUT}>{icon(r, 'discord')}Join our Discord</a><a class="btn btn-line" href="press/">Press kit</a></div>
       <div class="lineup">{img(r, 'assets/farmion/lineup.webp', LINEUP, sizes='(max-width: 899px) 100vw, 60vw')}</div>
     </div>
     <div class="grass" aria-hidden="true"></div>
@@ -381,6 +381,7 @@ if __name__ == '__main__':
     page('farmion/', 'farmion', 'Farmion | Cozy farming and life sim', 'Grow crops, raise animals and build a village, alone or with friends in online co-op. Farmion is planned for Windows PC on Steam in Q1 2027.', farmion, 'farmion', '#385b23', 'farmion', font('../', 'Baloo2', 'Nunito'))
     page('eternal-tide/', 'eternal-tide', 'Eternal Tide | Horde strategy game', 'Raise armies of up to 100,000 soldiers and fight the endless horde. Eternal Tide is a strategy game in development at Baer &amp; Hoggo.', eternal_tide, 'eternal-tide', '#0e0f22', 'eternal-tide', font('../', 'Cinzel', 'Nunito'))
     moved('widdershins/', 'eternal-tide/', 'Eternal Tide')  # its name until 23 December 2026
+    moved('press/farmion/', 'farmion/press/', 'Farmion Press Kit')
     # The privacy page is written by hand; only its menu and footer come from here.
     privacy = ROOT / 'privacy/index.html'; text = privacy.read_text(encoding='utf-8')
     text = re.sub(r'<header class="top">.*?</header>', lambda _: header('../', 'privacy').split('\n', 1)[1], text, flags=re.S)

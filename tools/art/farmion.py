@@ -27,6 +27,7 @@ PICTURES = {
     # behind the farmer and the animals on the home page: the part left of the tractor, so nobody stands in front of it
     "fields": (f"{FILM}/stills/art-event.png", None, (0, .2, .615, .888)),
     "village": (f"{FILM}/shots/brick-by-brick.mov", 9.3, None),
+    "summer": (f"{FILM}/shots/grain-fleet.mov", .3, None),
     "autumn": (f"{FILM}/shots/fields-up-the-hill.mov", 3.3, None),
     "rain": (f"{FILM}/shots/rain-from-afar.mov", 3.9, None),
     "harvest": (f"{STEAM}/02-wheat-pair.png", None, (.13, .16, .81, .84)),

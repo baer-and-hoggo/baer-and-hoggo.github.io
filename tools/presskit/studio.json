@@ -11,7 +11,7 @@
   ],
   "kits": [
     {
-      "path": "farmion/",
+      "path": "../farmion/press/",
       "name": "Farmion",
       "logo": "../assets/farmion/logo.webp",
       "picture": "../assets/farmion/tulip-canal.webp",
