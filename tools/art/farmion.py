@@ -1,4 +1,4 @@
-"""Export Farmion's current pictures for the website and the press page's gallery.
+"""Export Farmion's current pictures and trailer for the website and the press page's gallery.
 
     python tools/art/farmion.py [path to aVoxelFarm]
 
@@ -6,6 +6,7 @@ The trailer frames, stills and Steam screenshots live in the game's Saved/Cinema
 also kept here, in tools/art/farmion/ and press/assets/screenshots/: a source that is missing on this computer is skipped
 and the kept picture is used. To swap a picture, change its line below. Needs Pillow, and ffmpeg for frames out of a clip.
 """
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,7 @@ PICTURES = {
     "farmer": (f"{FILM}/stills/art-farmer.png", None, (.06, .0, .98, .92)),
     # behind the farmer and the animals on the home page: the part left of the tractor, so nobody stands in front of it
     "fields": (f"{FILM}/stills/art-event.png", None, (0, .2, .615, .888)),
+    "trailer": ("Saved/Cinema/steam/trailer-1080p.mp4", 9.4, None),  # shown until the trailer plays
     "village": (f"{FILM}/shots/brick-by-brick.mov", 9.3, None),
     "summer": (f"{FILM}/shots/grain-fleet.mov", .3, None),
     "autumn": (f"{FILM}/shots/fields-up-the-hill.mov", 3.3, None),
@@ -43,6 +45,8 @@ PICTURES = {
     "hat-mouse": (HATS, None, (0.0016, .3369, .3322, .6658)),
     "hat-shades": (HATS, None, (.3351, .6711, .6657, 1)),
 }
+# 1080p at about 32 MB, made by the game's Tools/Cinema/steam.py; the Steam upload is 440 MB, over GitHub's 100 MB for a file.
+TRAILER = "Saved/Cinema/steam/site/trailer/farmion-trailer-1080p.mp4"
 # The Steam page's screenshots, in the press page's gallery: tools/presskit/content.json has their titles.
 SCREENSHOTS = ("tulip-canal wheat-pair turn-the-soil waterfall-ponds pumpkin-house grocery-sale by-the-lanterns florist "
                "fishing-below-the-falls run-the-bridge first-snow teapot-by-the-daisies farmer-style corn-maze-night orchard-terraces").split()
@@ -82,6 +86,8 @@ def web(source, name):
 
 
 KEPT.mkdir(parents=True, exist_ok=True)
+if (GAME / TRAILER).exists():
+    shutil.copyfile(GAME / TRAILER, OUT / "trailer.mp4")
 for name, picture in PICTURES.items():
     keep(*picture, KEPT / f"{name}.jpg")
     web(KEPT / f"{name}.jpg", name)

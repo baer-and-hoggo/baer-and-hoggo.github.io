@@ -191,6 +191,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .f-part { padding: clamp(64px, 7vw, 108px) 0; }
 .f-part .lead, .f-call .lead, .f-full .lead { color: #fff; font-weight: 700; }
 .f-part .head { margin-bottom: clamp(28px, 3vw, 44px); }
+.f-film { --edge: #2b4a1c; background: #2b4a1c; padding-bottom: clamp(100px, 10vw, 150px); }
+.f-film .wrap { max-width: min(1200px, max(520px, (100svh - 330px) * 16 / 9)); } /* title and film fit on the screen together */
 .f-green { --edge: #456f2b; background: linear-gradient(#456f2b, #557f36); padding-bottom: clamp(110px, 11vw, 160px); }
 .f-sky { --edge: #3d7ba9; --rim: #1f4a66; background: linear-gradient(#3d7ba9, #7ab1cd 50%, #cfe5e6 82%); }
 .f-rose { --edge: #c4325c; --rim: #6d1230; background: linear-gradient(#c4325c, #b22a62); padding-bottom: clamp(110px, 11vw, 160px); }

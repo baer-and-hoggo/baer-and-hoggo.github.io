@@ -284,7 +284,7 @@ def farmion(r):
       <div class="hero-text">
         <h1>{img(r, 'assets/farmion/logo.webp', 'Farmion', lazy=False)}</h1>
         <p>Build your own farm, grow a village around it and play with friends online.</p>
-        <div class="btns">{call}<a class="btn btn-line" href="#grow">See the game</a></div>
+        <div class="btns">{call}<a class="btn btn-line" href="#trailer">Watch the trailer</a></div>
       </div>
     </div>
 </section>
@@ -296,6 +296,13 @@ def farmion(r):
     <div><dt>Players</dt><dd>Solo or online co-op</dd></div>
     <div><dt>Languages</dt><dd>14, English included</dd></div>
   </dl></div>
+</section>
+
+<section class="f-part f-film edge" id="trailer" aria-labelledby="trailer-title">
+  <div class="wrap">
+    <div class="head"><h2 class="pop" id="trailer-title">Watch the trailer</h2></div>
+    <div class="clip"><video controls playsinline preload="none" poster="{r}assets/farmion/trailer.webp" src="{r}assets/farmion/trailer.mp4" width="1920" height="1080" aria-label="Farmion trailer"></video></div>
+  </div>
 </section>
 
 <section class="f-part f-green edge" id="grow" aria-labelledby="grow-title">

@@ -24,10 +24,10 @@ for (const box of $$('[data-seasons]')) {
   buttons.forEach((b, i) => b.addEventListener('click', () => { pictures.forEach((p, k) => p.classList.toggle('is-on', k === i)); buttons.forEach((o, k) => o.setAttribute('aria-pressed', k === i)); }));
 }
 
-// In-game clips: a play button over the picture. Only one plays at a time, and nothing loads until it is asked for.
+// Clips and the trailer: a play button over the picture. Only one plays at a time, and nothing loads until it is asked for.
 for (const box of $$('.clip')) {
   const film = $('video', box), play = document.createElement('button');
-  play.type = 'button'; play.className = 'clip-play'; play.setAttribute('aria-label', `Play: ${$('figcaption', box).textContent}`);
+  play.type = 'button'; play.className = 'clip-play'; play.setAttribute('aria-label', `Play: ${film.getAttribute('aria-label')}`);
   film.controls = false; box.append(play);
   play.addEventListener('click', () => { play.hidden = true; film.controls = true; film.play(); film.focus(); });
   film.addEventListener('play', () => $$('.clip video').forEach(o => o !== film && o.pause()));
