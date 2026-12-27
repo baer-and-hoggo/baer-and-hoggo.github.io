@@ -1,0 +1,216 @@
+{
+ "about": "web3_sunset",
+ "cuts": [
+  "ultra"
+ ],
+ "ground": "desert",
+ "scenario": {
+  "nations": [
+   {
+    "faction": "spqr",
+    "led": true,
+    "fights": [
+     1
+    ]
+   },
+   {
+    "faction": "widdershins",
+    "fights": [
+     0
+    ]
+   }
+  ],
+  "armies": [
+   {
+    "unit": "caesar",
+    "nation": 0,
+    "count": 1,
+    "at": [
+     1,
+     2
+    ],
+    "faces": -20,
+    "wide": 1,
+    "apart": [
+     15.9,
+     16.9
+    ],
+    "name": "caesar"
+   },
+   {
+    "recipe": "legionaries",
+    "nation": 0,
+    "count": 30,
+    "at": [
+     -31,
+     4
+    ],
+    "faces": 0,
+    "wide": 6,
+    "apart": [
+     9,
+     8
+    ],
+    "name": "legion",
+    "runs": true
+   },
+   {
+    "recipe": "aquilae",
+    "nation": 0,
+    "count": 2,
+    "at": [
+     -9,
+     -3
+    ],
+    "faces": 0,
+    "wide": 2,
+    "apart": [
+     4.6,
+     4.6
+    ],
+    "name": "legion",
+    "runs": true
+   },
+   {
+    "unit": "widdermammoth",
+    "nation": 1,
+    "count": 1,
+    "at": [
+     22,
+     1
+    ],
+    "faces": 195,
+    "wide": 1,
+    "apart": [
+     15.6,
+     16.6
+    ],
+    "name": "beast",
+    "runs": true
+   },
+   {
+    "recipe": "horde",
+    "nation": 1,
+    "count": 24,
+    "at": [
+     38,
+     2
+    ],
+    "faces": 180,
+    "wide": 6,
+    "apart": [
+     19.2,
+     19.2
+    ],
+    "name": "horde",
+    "runs": true,
+    "scatter": 5
+   },
+   {
+    "recipe": "brutes",
+    "nation": 1,
+    "count": 7,
+    "at": [
+     26,
+     -9
+    ],
+    "faces": 180,
+    "wide": 4,
+    "apart": [
+     5.2,
+     5.2
+    ],
+    "name": "horde",
+    "runs": true
+   },
+   {
+    "recipe": "imps",
+    "nation": 1,
+    "count": 12,
+    "at": [
+     30,
+     14
+    ],
+    "faces": 180,
+    "wide": 6,
+    "apart": [
+     8.6,
+     8.6
+    ],
+    "name": "horde",
+    "runs": true,
+    "scatter": 3
+   }
+  ],
+  "scenes": [
+   {
+    "name": "film",
+    "holds": true,
+    "length": 14,
+    "bars": false,
+    "camera": [
+     {
+      "t": 0,
+      "at": [
+       -7.5,
+       8.6
+      ],
+      "across": 28.6,
+      "orbit": 0,
+      "cut": true,
+      "ease": "linear"
+     }
+    ],
+    "acts": [
+     {
+      "t": 0,
+      "attack": "beast",
+      "whom": "caesar"
+     },
+     {
+      "t": 0,
+      "attack": "caesar",
+      "whom": "beast"
+     },
+     {
+      "t": 0,
+      "advance": "legion",
+      "to": [
+       14,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "advance": "horde",
+      "to": [
+       -30,
+       0
+      ]
+     }
+    ],
+    "light": [
+     {
+      "t": 0,
+      "hour": 18.5
+     }
+    ],
+    "film": [
+     {
+      "t": 0,
+      "grade": "epic",
+      "bloom": 0.3
+     }
+    ],
+    "lens": [
+     {
+      "t": 0,
+      "sharp": 300,
+      "blur": 0,
+      "vignette": 0.35
+     }
+    ]
+   }
+  ]
+ }
+}

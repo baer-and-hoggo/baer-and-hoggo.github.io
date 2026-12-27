@@ -180,6 +180,7 @@ def font(r, *n):
     return out
 
 HOME = 'Two farmers with a red tractor, a cow, an alpaca, a sheep and small animals, beside long rows of flowers, a barn and a windmill'
+GIANTS = 'A giant Roman with a golden wreath and a red banner fights a huge mammoth, a legion behind him and a purple horde all around'
 LINEUP = 'The farmer with an alpaca, a cow, a sheep, a reindeer, a goat and a row of small animals'
 def sky(): return '<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
@@ -215,7 +216,8 @@ def home(r):
 </section>
 
 <section class="band band-eternal-tide eternal-tide" id="eternal-tide" aria-label="Eternal Tide">
-    {painting(r, 'titan', True)}
+    <div class="art">{img(r, 'assets/eternal-tide/home.webp', GIANTS, sizes='(max-width: 899px) 240vw, 134vw')}</div>
+    <div class="shade"></div>
     <div class="wrap">
       <div class="band-text">
         <h2>{img(r, 'assets/eternal-tide/wordmark.webp', 'Eternal Tide', 'logo-eternal-tide')}</h2>
