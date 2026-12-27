@@ -117,14 +117,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tags { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 800; color: var(--text); }
 .tags li { display: flex; align-items: center; gap: 9px; }
 .tags li::before { content: ""; width: 9px; height: 9px; background: var(--accent); border-radius: 2px; }
-.band-farmion { overflow: visible; padding: clamp(150px, 16vw, 330px) 0 clamp(20px, 2.4vw, 44px); background: #4c7a35; }
-.band-farmion .band-row { grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); align-items: center; }
-.band-farmion .band-text { padding-bottom: clamp(20px, 4vw, 80px); }
+.band-farmion { overflow: visible; display: grid; align-items: center; min-height: min(44vw, 1000px); padding: 40px 0 24px; background: #4c7a35; }
+.band-farmion .band-text { max-width: 500px; }
 .band-farmion .lead, .band-farmion .tags { text-shadow: 0 1px 12px rgb(10 34 40 / .7); }
 /* the picture has the steps in its own top edge, so its sky runs on into the section above */
 .band-farmion :is(.art, .shade) { top: -39px; mask: url(../assets/farmion/steps.png) 50% 0 / 768px 40px repeat-x, linear-gradient(#000 0 0) 0 39px / 100% 100% no-repeat; }
-.band-farmion .art > img { object-position: 50% 100%; }
-.band-farmion .shade { background: linear-gradient(90deg, rgb(12 40 46 / .74), rgb(12 40 46 / .58) 26%, rgb(12 40 46 / .22) 42%, transparent 54%); }
+.band-farmion .art img { object-position: 100% 100%; } /* the farmers and animals stand at the right */
+.band-farmion .shade { background: linear-gradient(90deg, rgb(12 40 46 / .74), rgb(12 40 46 / .62) 27%, rgb(12 40 46 / .42) 36%, transparent 48%); }
+@media (max-width: 1279px) { .band-farmion .band-text { max-width: 37vw; } } /* clear of the watering can */
+@media (max-width: 1023px) { /* the tall picture: the farmers and animals stand below the words */
+  .band-farmion { min-height: 0; padding: 92px 0 72vw; }
+  .band-farmion .band-text { max-width: 500px; }
+  .band-farmion .art img { object-position: 50% 100%; }
+  .band-farmion .shade { background: linear-gradient(rgb(12 40 46 / .62), rgb(12 40 46 / .5) 52%, transparent 74%); }
+}
 
 /* ---- sky, clouds, grass and stepped edges, in blocks of eight pixels ---- */
 .sky { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
@@ -139,7 +145,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .f-call .sky i:nth-child(2) { left: 80%; }
 .grass { position: absolute; inset: auto 0 0; z-index: -1; height: var(--ground, 200px); background: url(../assets/farmion/grass.png) 50% 0 / 1280px 416px repeat-x; image-rendering: pixelated; }
 .lineup img { width: 100%; }
-.band-farmion .lineup { align-self: end; } /* so they stand on the road, however tall the text is */
 .edge { position: relative; isolation: isolate; }
 .edge::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 40px; z-index: 3; background: var(--edge, var(--ink)); mask: url(../assets/farmion/steps.png) 50% 100% / 768px 40px repeat-x; pointer-events: none; }
 .band-eternal-tide { min-height: min(100svh, 980px); display: grid; align-items: center; padding: 96px 0; background: #0e0f22; }
@@ -387,12 +392,7 @@ dialog img { width: 100%; max-height: 82vh; object-fit: contain; border: 0; bord
   .hero-wall .art { position: absolute; height: auto; min-height: 0; max-height: none; }
   .hero-wall .shade { height: auto; max-height: none; background: radial-gradient(ellipse 96% 58% at 50% 50%, rgb(21 14 30 / .93), rgb(21 14 30 / .78) 55%, rgb(21 14 30 / .4)), linear-gradient(transparent 80%, #150e1e); }
   .hero h1 { font-size: clamp(2.9rem, 13vw, 4.2rem); }
-  .band-farmion .band-row, .band-row, .f-more { grid-template-columns: minmax(0, 1fr); }
-  .band-farmion .band-row { gap: 18px; }
-  .band-farmion .band-text { padding-bottom: 0; }
-  .band-farmion { padding-top: 92px; }
-  .band-farmion .lineup { margin: 0 -14px; }
-  .band-farmion .shade { background: linear-gradient(rgb(12 40 46 / .62), rgb(12 40 46 / .5) 52%, transparent 74%); }
+  .band-row, .f-more { grid-template-columns: minmax(0, 1fr); }
   .sky i { scale: .62; opacity: .28; }
   .f-facts dl { grid-template-columns: 1fr 1fr; padding: 18px 0 56px; }
   .f-facts dd { font-size: 1.24rem; }

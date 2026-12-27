@@ -179,6 +179,7 @@ def font(r, *n):
         out += f'  <link rel="preload" href="{r}assets/fonts/{f}.{ext}" as="font" type="{mime}" crossorigin>\n'
     return out
 
+HOME = 'Two farmers with a red tractor, a cow, an alpaca, a sheep and small animals, beside long rows of flowers, a barn and a windmill'
 LINEUP = 'The farmer with an alpaca, a cow, a sheep, a reindeer, a goat and a row of small animals'
 def sky(): return '<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
@@ -201,16 +202,15 @@ def home(r):
 
 <div id="games">
 <section class="band band-farmion farmion" id="farmion" aria-label="Farmion">
-  <div class="art">{img(r, 'assets/farmion/fields.webp', '', sizes='(max-width: 899px) 220vw, 100vw')}</div>
+  <div class="art"><picture><source media="(max-width: 1023px)" srcset="{r}assets/farmion/home-tall.webp">{img(r, 'assets/farmion/home.webp', HOME, sizes='118vw')}</picture></div>
   <div class="shade"></div>
-  <div class="wrap band-row">
+  <div class="wrap">
     <div class="band-text">
       <h2>{img(r, 'assets/farmion/logo.webp', 'Farmion', 'logo-farmion')}</h2>
       <p class="lead">Grow crops, raise animals and build a village. Play alone or with friends online.</p>
       <ul class="tags"><li>Windows PC on Steam</li><li>Planned for Q1 2027</li></ul>
       <div class="btns"><a class="btn btn-main" href="{STEAM}" {OUT}>{icon(r, 'steam')}Wishlist on Steam</a><a class="btn btn-line" href="farmion/">More about Farmion</a></div>
     </div>
-    <div class="lineup">{img(r, 'assets/farmion/lineup.webp', LINEUP, sizes='(max-width: 899px) 100vw, 60vw')}</div>
   </div>
 </section>
 
